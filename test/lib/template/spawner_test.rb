@@ -45,6 +45,18 @@ class Template::SpawnerTest < ActiveSupport::TestCase
     end
   end
 
+  test "the child is born on main whatever branch the template has checked out" do
+    in_template do |root|
+      system("git", "-C", root.to_s, "checkout", "--quiet", "-b", "fix/some-work", exception: true)
+
+      Template::Spawner.new(root: root, name: "demo").run
+
+      dest = root.parent.join("demo")
+      assert_equal "main", `git -C #{dest} branch --show-current`.strip
+      assert_equal "main", `git -C #{dest} branch --format='%(refname:short)'`.strip
+    end
+  end
+
   test "register raises when the template is not a git repository" do
     Dir.mktmpdir do |tmp|
       root = Pathname.new(tmp).join("root")
