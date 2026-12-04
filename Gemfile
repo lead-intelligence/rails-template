@@ -78,7 +78,7 @@ group :test do
   gem "axe-core-api"
 end
 
-gem "meta-tags", "~> 2.24"
+gem "meta-tags", "~> 2.25"
 
 gem "active_storage_validations", "~> 4.1"
 
