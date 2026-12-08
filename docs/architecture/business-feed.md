@@ -1,0 +1,17 @@
+# Business feed
+
+`GET /business_feed` lets Peronix read the app's weekly business numbers, the same way it reads errors from `/error_feed`. `BusinessFeedsController` answers and `BusinessMetrics` (`app/models/business_metrics.rb`) builds the body.
+
+The answer is a `metrics` list. Each metric carries its `key`, its `label`, its `unit` (`count` or `money`), its `currency` (money only), which way is `better` (`up` or `down`), and `weeks`: five whole numbers, one per week, oldest first. A money metric is in cents, the integer money-rails stores.
+
+A week runs Monday to Sunday in the app's `Time.zone`. The last week is the latest one that ended before today, so on a Monday it is the week that ended yesterday. The current, unfinished week never appears.
+
+The template ships no metrics: `BusinessMetrics.weekly` returns an empty list and the feed answers an empty `metrics` list. An app overrides `weekly` with its own list of `BusinessMetrics::Weekly`, each with a key, a unit, a currency when it is money, a direction, and a `measure` that takes a range of times and returns an Integer. At most eight metrics: more raises.
+
+The label is the translation of `business_metrics.<key>`, so each metric needs that key in BOTH locale files. A missing key raises instead of sending the placeholder. The template has no `business_metrics` scope at all, because `i18n-tasks normalize` drops an empty one. The lookup builds the key at run time, which `search.strict: false` counts as using every key under the scope.
+
+Privacy is by shape. A measure that returns anything but an Integer raises `TypeError`: a record, a list, a hash, a string or a float never leaves the app. Only whole numbers leave it. No metric is per person, and no metric filters by a clinical or personal field: a clinic may count appointments held, income or new patients, never patients with a given diagnosis.
+
+Each metric an app adds has a test that builds one known week of records and checks its number, so a change to the query cannot silently change what the owner reads.
+
+The token, the `404` without one, the `401` and the limit of 60 requests a minute are the error feed's, shared through `WatcherAuthentication`; see error-tracking.md.
