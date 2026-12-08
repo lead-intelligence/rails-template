@@ -24,11 +24,16 @@ class BusinessMetrics
 
   def self.weekly = []
 
-  def self.feed(today: Date.current)
+  def self.time_zone = Time.zone_default
+
+  def self.feed(today: nil)
     metrics = weekly
     raise ArgumentError, "at most #{LIMIT} business metrics, got #{metrics.size}" if metrics.size > LIMIT
 
-    weeks = WEEKS.downto(1).map { |ago| (today - ago.weeks).in_time_zone.all_week(:monday) }
-    { metrics: metrics.map { |metric| metric.entry(weeks) } }
+    Time.use_zone(time_zone) do
+      today ||= Date.current
+      weeks = WEEKS.downto(1).map { |ago| (today - ago.weeks).in_time_zone.all_week(:monday) }
+      { metrics: metrics.map { |metric| metric.entry(weeks) } }
+    end
   end
 end

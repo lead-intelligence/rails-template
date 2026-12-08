@@ -6,23 +6,36 @@ class BusinessMetricsTest < ActiveSupport::TestCase
   WEDNESDAY = Date.new(2026, 12, 9)
   MONDAY = Date.new(2026, 12, 7)
 
-  test "the template ships no metrics" do
-    assert_equal({ metrics: [] }, BusinessMetrics.feed)
+  test "no metrics give an empty list" do
+    assert_equal({ metrics: [] }, with_business_metrics([]) { BusinessMetrics.feed })
   end
 
-  test "a metric counts five whole weeks, Monday to Sunday in the app's time zone, oldest first" do
+  test "every metric has a label in every locale" do
+    missing = BusinessMetrics.weekly.product(I18n.available_locales).reject do |metric, locale|
+      I18n.exists?("business_metrics.#{metric.key}", locale: locale, fallback: false)
+    end
+
+    assert_empty missing.map { |metric, locale| "#{locale}.business_metrics.#{metric.key}" }
+  end
+
+  test "the business zone is the app's default zone" do
+    assert_equal Time.zone_default, BusinessMetrics.time_zone
+  end
+
+  test "a metric counts five whole weeks, Monday to Sunday in the business's time zone, oldest first" do
     weeks = []
     metric = BusinessMetrics::Weekly.new(key: :visits, measure: ->(week) { weeks << week; weeks.size })
+    zone = Time.find_zone("Buenos Aires")
 
-    Time.use_zone("Buenos Aires") do
-      feed = with_labels { with_business_metrics([ metric ]) { BusinessMetrics.feed(today: WEDNESDAY) } }
-
-      assert_equal [ 1, 2, 3, 4, 5 ], feed[:metrics].sole[:weeks]
-      assert_equal Time.zone.local(2026, 11, 2), weeks.first.begin
-      assert_equal Time.zone.local(2026, 12, 6).end_of_day, weeks.last.end
-      assert weeks.all? { |week| week.begin.monday? && week.end.sunday? && week.begin.time_zone == Time.zone }
-      assert_equal weeks.map(&:begin).each_cons(2).map { |earlier, later| (later.to_date - earlier.to_date).to_i }, [ 7, 7, 7, 7 ]
+    feed = with_business_time_zone(zone.name) do
+      with_labels { with_business_metrics([ metric ]) { BusinessMetrics.feed(today: WEDNESDAY) } }
     end
+
+    assert_equal [ 1, 2, 3, 4, 5 ], feed[:metrics].sole[:weeks]
+    assert_equal zone.local(2026, 11, 2), weeks.first.begin
+    assert_equal zone.local(2026, 12, 6).end_of_day, weeks.last.end
+    assert weeks.all? { |week| week.begin.monday? && week.end.sunday? && week.begin.time_zone == zone }
+    assert_equal [ 7, 7, 7, 7 ], weeks.map(&:begin).each_cons(2).map { |earlier, later| (later.to_date - earlier.to_date).to_i }
   end
 
   test "on a Monday the last week is the one that ended yesterday" do

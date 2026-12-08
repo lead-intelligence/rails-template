@@ -34,8 +34,8 @@ class BusinessFeedsControllerTest < ActionDispatch::IntegrationTest
     assert_response :unauthorized
   end
 
-  test "the template's feed has no metrics" do
-    get business_feed_url, headers: bearer(TOKEN)
+  test "an app without metrics sends an empty list" do
+    with_business_metrics([]) { get business_feed_url, headers: bearer(TOKEN) }
 
     assert_response :success
     assert_equal({ "metrics" => [] }, response.parsed_body)
@@ -53,6 +53,24 @@ class BusinessFeedsControllerTest < ActionDispatch::IntegrationTest
       "better" => "up", "weeks" => [ 812_000 ] * 5 } ] }, response.parsed_body)
   end
 
+  test "weeks follow the business's time zone, not the server's" do
+    sunday_night = users(:one)
+    sunday_night.update_column(:created_at, Time.find_zone("Buenos Aires").local(2026, 12, 6, 22))
+
+    travel_to Time.find_zone("Buenos Aires").local(2026, 12, 9, 12) do
+      assert_equal [ 0, 0, 0, 0, 1 ], weeks_counting(sunday_night)
+    end
+  end
+
+  test "today is the business's date, even when it is already Monday on the server" do
+    sunday_evening = users(:one)
+    sunday_evening.update_column(:created_at, Time.find_zone("Buenos Aires").local(2026, 12, 13, 20))
+
+    travel_to Time.find_zone("Buenos Aires").local(2026, 12, 13, 21, 30) do
+      assert_equal [ 0, 0, 0, 0, 0 ], weeks_counting(sunday_evening)
+    end
+  end
+
   test "repeated polling is rate limited" do
     BusinessFeedsController::RATE_LIMIT.times { get business_feed_url, headers: bearer(TOKEN) }
 
@@ -62,6 +80,19 @@ class BusinessFeedsControllerTest < ActionDispatch::IntegrationTest
   end
 
   private
+
+  def weeks_counting(user)
+    metric = BusinessMetrics::Weekly.new(key: :sign_ups, measure: ->(week) { User.where(id: user.id, created_at: week).count })
+
+    with_business_time_zone("Buenos Aires") do
+      with_business_metric_labels(sign_ups: "Altas") do
+        with_business_metrics([ metric ]) { get business_feed_url, headers: bearer(TOKEN) }
+      end
+    end
+
+    assert_response :success
+    response.parsed_body["metrics"].sole["weeks"]
+  end
 
   def bearer(token)
     { "Authorization" => ActionController::HttpAuthentication::Token.encode_credentials(token) }
