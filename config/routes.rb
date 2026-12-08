@@ -67,6 +67,7 @@ Rails.application.routes.draw do
   resource :javascript_errors, only: [ :create ], constraints: ->(request) { JavascriptErrorsController.within_body_limit?(request) }
   post "javascript_errors", to: JavascriptErrorsController::TOO_LARGE
   resource :error_feed, only: [ :show ]
+  resource :business_feed, only: [ :show ]
 
   get "manifest" => "rails/pwa#manifest", as: :pwa_manifest
   get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
