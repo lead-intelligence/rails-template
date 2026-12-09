@@ -65,6 +65,7 @@ Reasons and examples: `docs/architecture/conventions.md`.
 - **Analytics** — zero events tracked; `Ahoy.user_method` and the callback order fail SILENTLY if touched. → `analytics.md`
 - **Health checks** — `/up` stays shallow for Kamal; the supervisor `kind` is `Supervisor(fork)`, so match with `LIKE`. → `health-checks.md`
 - **Error tracking** — Solid Errors at `/errors`; `/error_feed` answers 404 until its token is set. → `error-tracking.md`
+- **Business feed** — `/business_feed` sends weekly whole numbers only; a measure that returns anything else raises. → `business-feed.md`
 - **User feedback** — always saved locally; the GitHub issue is optional and never retried. → `user-feedback.md`
 - **Support chat** — nothing technical may reach the person; the column is `ticket_context`, never `context`. → `support-chat.md`
 - **Ticket lifecycle** — `Feedback#resolve!` is idempotent and closes the source conversation. → `ticket-lifecycle.md`
