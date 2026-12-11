@@ -3,7 +3,7 @@ source "https://rubygems.org"
 # Bundle edge Rails instead: gem "rails", github: "rails/rails", branch: "main"
 gem "rails", "~> 8.1.3", ">= 8.1.3.1"
 # Framework translations (dates, numbers, Active Record error messages) for every locale.
-gem "rails-i18n", "~> 8.0"
+gem "rails-i18n", "~> 8.1"
 # Native iOS and Android apps driven from the views [https://github.com/lead-intelligence/charco_mobile]
 gem "charco_mobile", github: "lead-intelligence/charco_mobile", branch: "main", glob: "gem/*.gemspec"
 # The modern asset pipeline for Rails [https://github.com/rails/propshaft]
@@ -41,7 +41,7 @@ gem "kamal", require: false, group: :deploy
 gem "thruster", require: false
 
 # Use Active Storage variants [https://guides.rubyonrails.org/active_storage_overview.html#transforming-images]
-gem "image_processing", "~> 2.2"
+gem "image_processing", "~> 2.3"
 gem "ruby-vips", "~> 2.3"
 
 group :development, :test do
@@ -78,7 +78,7 @@ group :test do
   gem "axe-core-api"
 end
 
-gem "meta-tags", "~> 2.24"
+gem "meta-tags", "~> 2.25"
 
 gem "active_storage_validations", "~> 4.1"
 
@@ -86,7 +86,7 @@ gem "ruby_llm", "~> 2.2.3"
 
 gem "dotenv-rails", "~> 3.2", groups: [ :development, :test ]
 
-gem "webmock", "~> 4.0", group: :test
+gem "webmock", "~> 4.4", group: :test
 
 gem "schematist", "~> 1.1"
 
@@ -136,7 +136,7 @@ gem "ahoy_matey", "~> 5.4"
 
 gem "action_push_native", "~> 0.3"
 
-gem "reactionview", "~> 0.6.1"
+gem "reactionview", "~> 0.6.2"
 
 # HTML-aware ERB parser and engine; `bin/herb analyze` checks every template in bin/ci [https://herb-tools.dev]
 gem "herb", "~> 0.11"
