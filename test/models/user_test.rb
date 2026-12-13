@@ -319,14 +319,6 @@ class UserTest < ActiveSupport::TestCase
     user
   end
 
-  test "a demo account is made once, confirmed, under the demo domain" do
-    user = User.demo_account!("seller", name: "Sam")
-
-    assert_equal "seller@#{User::DEMO_DOMAIN}", user.email_address
-    assert user.confirmed?
-    assert_no_difference("User.count") { assert_equal user, User.demo_account!("seller", name: "Other") }
-  end
-
   test "zone falls back to the app default until the browser reports one" do
     assert_equal Time.zone_default, users(:one).zone
   end

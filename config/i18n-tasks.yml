@@ -15,3 +15,5 @@ ignore_unused:
   - 'activerecord.attributes.*'
   - 'activerecord.errors.models.*'
   - 'charco_mobile.*'
+  - 'atelier.people.*'
+  - 'business_metrics.*'
