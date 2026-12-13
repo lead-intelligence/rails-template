@@ -40,12 +40,6 @@ es:
       resolve:
         notice: Ticket resuelto.
   app_name: CharcoTemplate
-  atelier:
-    people:
-      owner: Dueño
-  atelier_entries:
-    show:
-      alert: El enlace para entrar no es válido o ya venció.
   authorization:
     not_authorized: No estás autorizado para realizar esta acción.
   blog:

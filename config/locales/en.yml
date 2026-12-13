@@ -40,12 +40,6 @@ en:
       resolve:
         notice: Ticket resolved.
   app_name: CharcoTemplate
-  atelier:
-    people:
-      owner: Owner
-  atelier_entries:
-    show:
-      alert: That sign-in link is not valid or has expired.
   authorization:
     not_authorized: You are not authorized to perform this action.
   blog:

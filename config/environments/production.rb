@@ -67,10 +67,6 @@ Rails.application.configure do
   # Set host to be used by links generated in mailer templates.
   config.action_mailer.default_url_options = { host: ENV.fetch("APP_HOST", "example.com"), protocol: "https" }
 
-  # Staging (the only place with ATELIER_ENTER_KEY) has no mail server: it sends no email,
-  # so no delivery fails and fills its error feed.
-  config.action_mailer.perform_deliveries = ENV["ATELIER_ENTER_KEY"].blank?
-
   # Specify outgoing SMTP server. Fill SMTP_* (and optionally smtp/* credentials) for your provider.
   config.action_mailer.delivery_method = :smtp
   config.action_mailer.smtp_settings = {
@@ -81,8 +77,6 @@ Rails.application.configure do
     authentication: :plain,
     enable_starttls_auto: true
   }
-
-  config.x.peronix = Rails.application.credentials.peronix
 
   # Do not dump schema after migrations.
   config.active_record.dump_schema_after_migration = false

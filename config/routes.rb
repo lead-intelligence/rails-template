@@ -24,7 +24,6 @@ Rails.application.routes.draw do
     end
   end
   resource :session
-  get "atelier/enter", to: "atelier_entries#show", as: :atelier_enter, constraints: ->(_request) { ENV["ATELIER_ENTER_KEY"].present? }
   resources :active_sessions, only: %i[index destroy] do
     collection do
       delete :revoke_others
@@ -48,6 +47,7 @@ Rails.application.routes.draw do
     end
   end
 
+  mount Atelier::Engine => "/"
   mount SolidErrors::Engine => "/errors"
   mount Onlylogs::Engine, at: "/onlylogs"
   mount MissionControl::Jobs::Engine, at: "/jobs"
@@ -66,8 +66,6 @@ Rails.application.routes.draw do
 
   resource :javascript_errors, only: [ :create ], constraints: ->(request) { JavascriptErrorsController.within_body_limit?(request) }
   post "javascript_errors", to: JavascriptErrorsController::TOO_LARGE
-  resource :error_feed, only: [ :show ]
-  resource :business_feed, only: [ :show ]
 
   get "manifest" => "rails/pwa#manifest", as: :pwa_manifest
   get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
