@@ -106,9 +106,9 @@ gem "console1984", "~> 0.2.5"
 gem "simplecov", "~> 1.3", group: :test, require: false
 gem "simplecov-console", "~> 0.9", group: :test, require: false
 
-gem "money-rails", "~> 3.0"
+gem "money-rails", "~> 3.1"
 
-gem "solid_errors", "~> 0.9.1"
+gem "solid_errors", "~> 0.10.0"
 
 gem "lucide-rails", "~> 0.7.4"
 
