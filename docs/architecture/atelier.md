@@ -8,7 +8,7 @@ What the app gives the gem:
 - `User` includes `Atelier::Account` and owns the `able_to_sign_in` scope: an unconfirmed account, or one waiting for deletion, is never listed and no link signs it in. An app whose users differ redefines the concern's methods in `User` (`atelier_people`, `atelier_label`, `create_atelier_owner!`, `give_atelier_access!`); never copy the gem's code into the app.
 - `BusinessMetrics` (`app/models/business_metrics.rb`) says what the business counts.
 
-The seeds make the demo accounts with `User.demo_account!`, whose email is the role at the demo domain. `bin/rails atelier:people` labels each with the `atelier.people.<role>` key of the app's locale files, or with the account's name when the key is missing.
+The seeds make the demo accounts with `User.demo_account!`, whose email is the role at the demo domain. `bin/rails atelier:people` labels each with the `atelier.people.<role>` key of the app's locale files, or with the account's name when the key is missing. `bin/rails atelier:roles` lists the roles Atelier offers when it gives a person access: each `atelier.people.<role>` key whose role the app's users can be, by a yes-or-no column of that name (`staff`) or by a `role` column. Name in `atelier.people` every kind of person the app has.
 
 `ATELIER_ENTER_KEY` is set on staging only. With it the sign-in link exists and the app sends no email, as staging has no mail server; without it the link answers 404. Production never sets it.
 
