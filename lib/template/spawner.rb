@@ -39,6 +39,7 @@ module Template
 
     def detach_from_template
       system("git", "-C", @dest.to_s, "remote", "remove", "origin", exception: true)
+      system("git", "-C", @dest.to_s, "branch", "-M", "main", exception: true)
     end
 
     def bundle
