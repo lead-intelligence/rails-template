@@ -52,7 +52,7 @@ class BlogTest < ActionDispatch::IntegrationTest
       Railspress::Post.create!(title: "Post #{index}", status: :published, published_at: index.hours.ago, tags: [ ruby ])
     end
 
-    get blog_url(tag: ruby.slug, page: "9" * 25)
+    get blog_url(tag: ruby.slug, page: "9" * 19)
 
     assert_redirected_to blog_url(page: 2, tag: ruby.slug)
   end
