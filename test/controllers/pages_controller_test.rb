@@ -6,7 +6,7 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
   test "home is public and renders meta title" do
     get root_url
     assert_response :success
-    assert_select "title", "#{I18n.t('pages.home.meta_title')} | #{Rails.application.class.module_parent_name}"
+    assert_select "title", "#{I18n.t('pages.home.meta_title')} | #{I18n.t('app_name')}"
   end
 
   test "home sends a signed-in user to the signed-in home" do

@@ -39,7 +39,7 @@ en:
         title: Feedback tickets
       resolve:
         notice: Ticket resolved.
-  app_name: CharcoTemplate
+  app_name: Charco Template
   authorization:
     not_authorized: You are not authorized to perform this action.
   blog:
@@ -293,21 +293,10 @@ en:
       title: Notifications
   pages:
     home:
-      eyebrow: Rails template
-      features:
-      - body: Sessions, registration and profiles out of the box.
-        title: Authentication
-      - body: RubyLLM chat, structured outputs and semantic search.
-        title: AI toolkit
-      - body: Kamal ships it to any server with SQLite persistence.
-        title: One-command deploy
-      headline: Build your next idea faster
-      meta_description: A Rails starter template with AI batteries included
+      meta_description: The site of %{app_name}
       meta_title: Home
       sign_in: I have an account
-      start: Get started
-      subheadline: Rails, SQLite, Hotwire, DaisyUI and an AI toolkit ready on day
-        one.
+      soon: We are getting this site ready.
   passwords:
     create:
       notice: Password reset instructions sent (if user with that email address exists).
