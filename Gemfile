@@ -101,20 +101,20 @@ gem "neighbor", "~> 1.2"
 # not run natively on ARM (asg017/sqlite-dist#20).
 gem "sqlite-vec", git: "https://github.com/lead-intelligence/sqlite-vec-ruby"
 
-gem "console1984", "~> 0.2.5"
+gem "console1984", "~> 0.2.7"
 
 gem "simplecov", "~> 1.3", group: :test, require: false
 gem "simplecov-console", "~> 0.9", group: :test, require: false
 
 gem "money-rails", "~> 3.1"
 
-gem "solid_errors", "~> 0.10.0"
+gem "solid_errors", "~> 0.12.0"
 
 gem "lucide-rails", "~> 0.7.4"
 
 gem "letter_opener_web", "~> 3.0", group: :development
 
-gem "noticed", "~> 3.1"
+gem "noticed", "~> 3.3"
 
 gem "bullet", "~> 8.3", groups: [ :development, :test ]
 
