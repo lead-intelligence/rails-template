@@ -6,7 +6,7 @@ class RailspressAdminTest < ApplicationSystemTestCase
     @original_password = ENV["SUPERADMIN_PASSWORD"]
     ENV["SUPERADMIN_USER"] = "superadmin"
     ENV["SUPERADMIN_PASSWORD"] = "secret"
-    page.driver.basic_authorize("superadmin", "secret")
+    page.driver.current_page.network.authorize(user: "superadmin", password: "secret")
   end
 
   teardown do

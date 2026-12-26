@@ -15,7 +15,7 @@ class ApplicationSystemTestCase < ActionDispatch::SystemTestCase
   driven_by :cuprite, screen_size: [ 1400, 1400 ], options: {
     process_timeout: 30,
     timeout: 15,
-    extensions: [ Axe::Configuration.instance.jslib_path ],
+    init_scripts: [ Axe::Configuration.instance.jslib_path ],
     browser_options: { "no-sandbox": nil, "disable-dev-shm-usage": nil }
   }
 
