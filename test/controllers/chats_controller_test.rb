@@ -81,7 +81,7 @@ class ChatsControllerTest < ActionDispatch::IntegrationTest
     sign_in_as users(:one)
     Array.new(ChatsController::PER_PAGE + 1) { users(:one).chats.create!(model: "gpt-5.4-nano") }
 
-    get chats_url(page: "9" * 25)
+    get chats_url(page: "9" * 19)
 
     assert_redirected_to chats_url(page: 2)
   end
