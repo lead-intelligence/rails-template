@@ -103,7 +103,7 @@ class BlogTest < ActionDispatch::IntegrationTest
   test "index sets its own page title" do
     get blog_url
 
-    assert_select "title", "#{I18n.t('blog.index.meta_title')} | #{Rails.application.class.module_parent_name}"
+    assert_select "title", "#{I18n.t('blog.index.meta_title')} | #{I18n.t('app_name')}"
   end
 
   test "index filters by tag" do
