@@ -61,18 +61,6 @@ en:
         title: Feedback tickets
       resolve:
         notice: Ticket resolved.
-    social_links:
-      edit:
-        intro: The networks you add show with their icon on your home page and at
-          the foot of the public pages. Leave a field empty to remove that network.
-        placeholder:
-          google_maps: Link of your business on Google Maps
-          username: "@mybusiness or the link of your profile"
-          whatsapp: Number with the country code
-        save: Save social media
-        title: Social media
-      update:
-        notice: Social media saved.
   app_name: Charco Template
   authorization:
     not_authorized: You are not authorized to perform this action.
@@ -426,6 +414,7 @@ en:
       sign_in: Sign in
       sign_out: Sign out
       sign_up: Sign up
+      social_links: Social media
     notification_bell:
       aria_label: Notifications
       aria_label_unread: Notifications, %{count} unread
@@ -442,6 +431,18 @@ en:
       label: Theme
       light: Light
       system: System
+  social_links:
+    edit:
+      intro: The networks you add show with their icon on your home page and at the
+        foot of the public pages. Leave a field empty to remove that network.
+      placeholder:
+        google_maps: Link of your business on Google Maps
+        username: "@mybusiness or the link of your profile"
+        whatsapp: Number with the country code
+      save: Save social media
+      title: Social media
+    update:
+      notice: Social media saved.
   support_chat_photos:
     create:
       too_many: You can attach up to %{count} photos to a conversation.

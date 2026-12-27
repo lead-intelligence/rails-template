@@ -32,6 +32,7 @@ Rails.application.routes.draw do
   resource :registration, only: %i[new create destroy]
   resource :data_export, only: %i[create show]
   resource :profile, only: %i[edit update]
+  resource :social_links, only: %i[ edit update ]
   resource :locale, only: :update
   resources :passwords, param: :token
   resources :email_confirmations, only: [ :new, :create, :show ], param: :token
@@ -40,7 +41,6 @@ Rails.application.routes.draw do
   get "feedback/photos/:signed_id", to: "feedback_photos#show", as: :feedback_photo
 
   namespace :admin do
-    resource :social_links, only: %i[ edit update ]
     resources :feedbacks, only: [ :index ] do
       member do
         patch :resolve

@@ -5,7 +5,7 @@
     <p class="mt-2 text-pretty text-base-content/75"><%= t(".intro") %></p>
   </div>
 
-  <%= form_with model: @social_links, url: admin_social_links_path, method: :patch, class: "card border border-base-300 bg-base-100 shadow-sm" do |form| %>
+  <%= form_with model: @social_links, url: social_links_path, method: :patch, class: "card border border-base-300 bg-base-100 shadow-sm" do |form| %>
     <div class="card-body gap-5">
       <% SocialLinks::NETWORKS.each do |network, rules| %>
         <% error = @social_links.errors[network].first %>

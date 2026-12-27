@@ -61,18 +61,6 @@ es:
         title: Tickets de comentarios
       resolve:
         notice: Ticket resuelto.
-    social_links:
-      edit:
-        intro: Las redes que cargues se ven con su ícono en tu página de inicio y
-          al pie de las páginas públicas. Deja un campo vacío para quitar esa red.
-        placeholder:
-          google_maps: Link de tu negocio en Google Maps
-          username: "@minegocio o el link de tu perfil"
-          whatsapp: Número con el código del país
-        save: Guardar redes sociales
-        title: Redes sociales
-      update:
-        notice: Redes sociales guardadas.
   app_name: Charco Template
   authorization:
     not_authorized: No estás autorizado para realizar esta acción.
@@ -432,6 +420,7 @@ es:
       sign_in: Iniciar sesión
       sign_out: Cerrar sesión
       sign_up: Registrarse
+      social_links: Redes sociales
     notification_bell:
       aria_label: Notificaciones
       aria_label_unread: Notificaciones, %{count} sin leer
@@ -448,6 +437,18 @@ es:
       label: Tema
       light: Claro
       system: Sistema
+  social_links:
+    edit:
+      intro: Las redes que cargues se ven con su ícono en tu página de inicio y al
+        pie de las páginas públicas. Deja un campo vacío para quitar esa red.
+      placeholder:
+        google_maps: Link de tu negocio en Google Maps
+        username: "@minegocio o el link de tu perfil"
+        whatsapp: Número con el código del país
+      save: Guardar redes sociales
+      title: Redes sociales
+    update:
+      notice: Redes sociales guardadas.
   support_chat_photos:
     create:
       too_many: Puedes adjuntar hasta %{count} fotos a una conversación.

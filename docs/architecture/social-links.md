@@ -2,7 +2,11 @@
 
 The business's social networks live in one row of `SocialLinks` (`app/models/social_links.rb`), with one string column per network. The class name is plural on purpose: the record is the set of links, and its table is `social_links`. `SocialLinks.current` returns the saved row, or a new unsaved one when nobody saved the screen yet, so every reader works before the first save.
 
-The superadmin edits the row at `/admin/social_links/edit`, behind the shared basic auth (see superadmin-panels.md). The controller keeps `allow_unauthenticated_access`, so only the superadmin gate applies. Every field is optional, and an empty field removes that network.
+The owner edits the row at `/social_links/edit` with their own session, and the account menu, web and native, links there only for whoever may open it. Every field is optional, and an empty field removes that network.
+
+`SocialLinksPolicy` (`app/policies/social_links_policy.rb`) is the one place that says who may: the superadmin, or a person whose `owner?` is true or whose `role` is `owner`, the two forms of a role Atelier gives (see atelier.md). The template has no role, so only the superadmin enters. An app with another rule changes that line alone. A signed-in person the policy refuses goes back with the not-authorized alert.
+
+Without a session the controller asks for the shared basic auth (see superadmin-panels.md), and its `pundit_user` is then `:superadmin`, so the policy decides that case too. An owner who is signed out therefore gets the browser's password prompt, not the sign-in page: the way in is the menu.
 
 `SocialLinks::NETWORKS` is the one place for each network's rules: the domains it accepts and the link a username becomes. A new network needs a column, an entry there, an icon path in `SOCIAL_ICON_PATHS` (`app/helpers/social_links_helper.rb`) and its name under `activerecord.attributes.social_links` in both locale files. The form, the partials and the tests read the list, so nothing else changes.
 

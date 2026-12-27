@@ -1,37 +1,32 @@
 require "application_system_test_case"
 
 class SocialLinksTest < ApplicationSystemTestCase
-  setup do
-    @original_user = ENV["SUPERADMIN_USER"]
-    @original_password = ENV["SUPERADMIN_PASSWORD"]
-    ENV["SUPERADMIN_USER"] = "superadmin"
-    ENV["SUPERADMIN_PASSWORD"] = "secret"
-    page.driver.current_page.network.authorize(user: "superadmin", password: "secret")
-  end
+  include OwnerTestHelper
 
-  teardown do
-    ENV["SUPERADMIN_USER"] = @original_user
-    ENV["SUPERADMIN_PASSWORD"] = @original_password
-  end
+  test "the owner opens the screen from their menu and loads the networks, and visitors see them on the home page and in the blog's footer" do
+    as_owner do
+      sign_in_via_browser users(:one)
 
-  test "the admin loads the networks, and visitors see them on the home page and in the blog's footer" do
-    visit edit_admin_social_links_url
+      find(".navbar div[role='button']").click
+      click_link t("shared.navbar.social_links")
 
-    fill_in "Instagram", with: "@minegocio"
-    fill_in "WhatsApp", with: "+54 9 11 1234 5678"
-    fill_in "TikTok", with: "https://otrositio.example/minegocio"
-    click_button t("admin.social_links.edit.save")
+      fill_in "Instagram", with: "@minegocio"
+      fill_in "WhatsApp", with: "+54 9 11 1234 5678"
+      fill_in "TikTok", with: "https://otrositio.example/minegocio"
+      click_button t("social_links.edit.save")
 
-    assert_selector "#social_links_tiktok[aria-invalid=true]"
-    assert_accessible
+      assert_selector "#social_links_tiktok[aria-invalid=true]"
+      assert_accessible
 
-    fill_in "TikTok", with: "@minegocio"
-    fill_in "Google Maps", with: "https://maps.app.goo.gl/AbC123"
-    click_button t("admin.social_links.edit.save")
+      fill_in "TikTok", with: "@minegocio"
+      fill_in "Google Maps", with: "https://maps.app.goo.gl/AbC123"
+      click_button t("social_links.edit.save")
 
-    assert_text t("admin.social_links.update.notice")
-    assert_field "Instagram", with: "https://www.instagram.com/minegocio"
+      assert_text t("social_links.update.notice")
+      assert_field "Instagram", with: "https://www.instagram.com/minegocio"
+    end
 
+    page.driver.browser.cookies.clear
     visit root_url
 
     within "section" do

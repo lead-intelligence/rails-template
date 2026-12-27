@@ -1,6 +1,6 @@
 # Analytics
 
-`ahoy_matey` ships as a capability, not as instrumentation — the same stance as noticed and pundit. The tables, the privacy configuration, the retention job and the wiring are all here; **zero events are tracked**, because what is worth measuring is a per-app product decision. `Ahoy::Visit` and `Ahoy::Event` (`app/models/ahoy/`) live in the primary database.
+`ahoy_matey` ships as a capability, not as instrumentation — the same stance as noticed. The tables, the privacy configuration, the retention job and the wiring are all here; **zero events are tracked**, because what is worth measuring is a per-app product decision. `Ahoy::Visit` and `Ahoy::Event` (`app/models/ahoy/`) live in the primary database.
 
 `config/initializers/ahoy.rb` sets the privacy defaults: `Ahoy.cookies = :none`, so there is no tracking cookie and nothing to ask consent for; `Ahoy.mask_ips = true`; `Ahoy.geocode = false`, and the migration was trimmed of the location and native-app columns accordingly, which is safe because `Ahoy::DatabaseStore#slice_data` drops any column the model doesn't declare. `Ahoy.api = false` means server-side tracking only — no JavaScript, no public events endpoint, nothing for the Content Security Policy to allow. Bots are excluded by default, which is why integration tests that send no browser user agent create no visits at all.
 
