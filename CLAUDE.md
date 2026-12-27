@@ -76,6 +76,7 @@ Reasons and examples: `docs/architecture/conventions.md`.
 - **Blog / content** — the admin gate is the per-app seam; `Post#excerpt` does not exist. → `blog.md`
 - **Browser errors** — JS errors land at `/errors`; the CSRF token is sent when present, never required. → `browser-errors.md`
 - **Sitemap / robots / share cards** — dynamic, because `Sitemap:` needs an absolute URL; what a page sets with `set_meta_tags` beats the layout defaults. → `sitemap-robots.md`
+- **App identity and home weight** — `bin/ci` fails until the app has its own icon, tagline, README and share photo, and while its home weighs over 1,600 KB. Run `bin/share-image` each time the home changes. → `sitemap-robots.md`
 - **Deploy** — Kamal with UPPERCASE placeholders; the `storage/` volume is mandatory. → `deploy.md`
 - **Backups** — the restic accessory refuses to boot until its repository and secrets are set. → `backups.md`
 - **Security headers / CSP** — strict nonce-based scripts, inline styles allowed, in every environment. → `security-headers.md`
