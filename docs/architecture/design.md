@@ -22,6 +22,8 @@ The name is the `app_name` key in `config/locales/es.yml` and `config/locales/en
 
 The logo is `app/views/shared/_logo.html.erb`, which the navbar renders beside the name. By default it draws a Lucide icon on a `primary` square of `size-8`; a brand logo replaces the content of that partial, as an inline SVG or an `image_tag` of a file in `app/assets/images/`, and keeps the same size. The favicon, the Apple touch icon and the PWA icon are `public/icon.svg` and `public/icon.png` (512 by 512), outside the asset pipeline because the browser asks for them by a fixed path.
 
+Every web page ends with the credit line, `app/views/shared/_credits.html.erb`: the copyright with the current year and `app_name`, then the credit to the platform and its author, the only two links, which open in a new tab with `rel="nofollow noopener"`. Its copy is `shared.credits` in both locale files. The partial is the line alone; the application and docs layouts each wrap it in their own `footer`, so an app with a footer of its own moves the render call inside that footer and keeps one `contentinfo` landmark. The application layout leaves it out of the native app, like the navbar.
+
 The font is `--font-sans` in the `@theme` block of `app/assets/tailwind/application.css`. Its default is Tailwind's own system stack, so the page renders in the operating system's font. A brand font is self-hosted: its `.woff2` files go in `app/assets/fonts/`, an `@font-face` rule above the `@theme` block names the family with `src: url("file.woff2") format("woff2")` and `font-display: swap`, and the family goes first in `--font-sans`, ahead of the system stack as the fallback. The Content Security Policy allows fonts from the app's own origin only, so a font CDN such as Google Fonts is blocked; download the files instead.
 
 The theme is the two `daisyui-theme` blocks in the same file, `light` and `dark`: the colours, the radii (`--radius-box`, `--radius-field`, `--radius-selector`), the border and the depth. A brand colour goes into both blocks at a lightness that holds contrast on each ground, and the accessibility gate below decides whether it ships.
@@ -39,5 +41,7 @@ Tailwind generates CSS only for class names it finds under `app/`: `application.
 A theme change touches no view, which is what makes it safe to revert in one commit; a change that also edits markup no longer has that property.
 
 The navbar is sticky at `z-30` and its dropdowns open at `z-40`, so anything that floats over the top of the page needs a higher layer. The flash toast sits at `z-50`; below the navbar its dismiss button cannot be clicked.
+
+The credit footer reaches the bottom of a short page because the `body` is a flex column and the footer carries `mt-auto`. Signed in, the support button is fixed over the bottom-right corner, so the footer adds bottom padding under the same `authenticated?` condition that renders the widget; a change to when the widget shows changes both.
 
 The `url()` of a font is the bare file name, with no folder and no leading slash. Propshaft gives each directory under `app/assets/` its own root, so a file in `app/assets/fonts/` is known by its name alone, and Propshaft rewrites that name to the digested path when it serves the built stylesheet. A URL it cannot match it leaves untouched, and the font fails with a 404 that shows no error, only the fallback font.

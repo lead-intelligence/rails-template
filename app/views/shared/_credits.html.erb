@@ -1,0 +1,7 @@
+<p class="text-sm text-base-content/70">
+  <%= t(".line_html",
+        year: Time.current.year,
+        app: t("app_name"),
+        atelier: link_to(t(".atelier"), "https://atelier.flumini.cloud", target: "_blank", rel: "nofollow noopener", class: "link font-medium"),
+        author: link_to(t(".author"), "https://costanzo.dev", target: "_blank", rel: "nofollow noopener", class: "link font-medium")) %>
+</p>

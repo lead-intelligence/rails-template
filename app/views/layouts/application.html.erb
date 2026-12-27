@@ -23,7 +23,7 @@
     <%= javascript_importmap_tags %>
   </head>
 
-  <body data-controller="time-zone">
+  <body class="flex flex-col" data-controller="time-zone">
     <%= native_identity_tag Current.user&.id %>
     <%= native_tabs_tag if authenticated? %>
     <%= native_badge_tag unread_notifications_count if authenticated? %>
@@ -36,6 +36,12 @@
     <main class="w-full px-5 sm:px-8 flex flex-col <%= native_app? ? "native-inset" : "mt-6" %>">
       <%= yield %>
     </main>
+
+    <% unless native_app? %>
+      <footer class="mt-auto px-5 pt-10 text-center sm:px-8 <%= authenticated? ? "pb-20" : "pb-6" %>">
+        <%= render "shared/credits" %>
+      </footer>
+    <% end %>
 
     <% if authenticated? %>
       <%= render "support_chats/widget" %>
