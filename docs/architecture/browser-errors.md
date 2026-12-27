@@ -1,6 +1,6 @@
 # Browser errors
 
-`app/javascript/error_reporting.js`, called from `app/javascript/application.js`, listens for `error` and `unhandledrejection` on the window and posts to `JavascriptErrorsController`. The controller wraps the report in a `JavascriptError` (`app/errors/javascript_error.rb`) with the browser stack as its backtrace and hands it to `Rails.error.report` as handled, tagged with a source and the page URL, user agent and user id — so **Solid Errors records browser failures next to server ones at `/errors`**.
+`app/javascript/error_reporting.js`, called from `app/javascript/application.js`, listens for `error` and `unhandledrejection` on the window and posts to `JavascriptErrorsController`. The controller wraps the report in a `JavascriptError` (`app/errors/javascript_error.rb`) with the browser stack as its backtrace and hands it to `Rails.error.report` as handled, tagged with a source and the page URL, user agent and user id — so Solid Errors records browser failures next to server ones at `/errors`.
 
 Only a report from a signed-in person reaches Solid Errors. An anonymous report goes to `Rails.logger.warn`, where the log viewer shows it. Solid Errors sends one email for every occurrence, and the endpoint takes any message, so an anonymous loop would mail 30 attacker-written messages a minute from the app's own address. A person has to confirm an email address to get a session, so the reports that reach the inbox have an owner.
 

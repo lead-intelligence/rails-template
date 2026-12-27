@@ -149,13 +149,13 @@ The smoke reuses the existing bundle, so it costs a few seconds; `db:prepare` ru
 
 One page each in `docs/architecture/`:
 
-- Accounts: [auth](docs/architecture/auth.md) (confirmation, sessions, deletion, 2FA path), [data export](docs/architecture/data-export.md), [email](docs/architecture/email.md)
-- AI: [chat](docs/architecture/ai-chat.md), [semantic search](docs/architecture/semantic-search.md), [support assistant](docs/architecture/support-chat.md)
+- Accounts: [auth](docs/architecture/auth.md) (confirmation, sessions, 2FA path), [account deletion](docs/architecture/account-deletion.md), [data export](docs/architecture/data-export.md), [email](docs/architecture/email.md)
+- AI: [chat](docs/architecture/ai-chat.md), [chat streaming](docs/architecture/ai-streaming.md), [RubyLLM](docs/architecture/ruby-llm.md), [semantic search](docs/architecture/semantic-search.md), [support assistant](docs/architecture/support-chat.md), [support tickets](docs/architecture/support-tickets.md)
 - Feedback: [user feedback](docs/architecture/user-feedback.md), [ticket lifecycle](docs/architecture/ticket-lifecycle.md)
 - Content: [blog](docs/architecture/blog.md), [rich text](docs/architecture/rich-text.md), [sitemap and robots](docs/architecture/sitemap-robots.md), [i18n](docs/architecture/i18n.md), [pagination](docs/architecture/pagination.md)
 - Capabilities shipped unused: [notifications](docs/architecture/notifications.md), [authorization](docs/architecture/authorization.md), [analytics](docs/architecture/analytics.md), [money](docs/architecture/money.md)
 - Operations: [superadmin panels](docs/architecture/superadmin-panels.md), [background jobs](docs/architecture/background-jobs.md), [health checks](docs/architecture/health-checks.md), [error tracking](docs/architecture/error-tracking.md), [business feed](docs/architecture/business-feed.md), [browser errors](docs/architecture/browser-errors.md), [log viewer](docs/architecture/log-viewer.md), [console auditing](docs/architecture/console-auditing.md)
-- Front end: [design and icons](docs/architecture/design.md), [templates](docs/architecture/templates.md), [security headers](docs/architecture/security-headers.md), [mobile](docs/architecture/mobile.md)
+- Front end: [design](docs/architecture/design.md), [brand and icons](docs/architecture/brand.md), [templates](docs/architecture/templates.md), [security headers](docs/architecture/security-headers.md), [mobile](docs/architecture/mobile.md)
 - Shipping: [atelier](docs/architecture/atelier.md) (owner account, test accounts, staging sign-in link), [deploy](docs/architecture/deploy.md), [backups](docs/architecture/backups.md), [testing](docs/architecture/testing.md), [conventions](docs/architecture/conventions.md)
 
 ## Deployment

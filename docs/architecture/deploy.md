@@ -1,6 +1,6 @@
 # Deploy
 
-Kamal, configured in `config/deploy.yml`. Every value an app must replace is an UPPERCASE placeholder: the registry user, the server address, the host. `kamal setup` is the first deploy.
+Kamal, configured in `config/deploy.yml`. Every value an app must replace is a placeholder in capitals: the registry user, the server address, the host. `kamal setup` is the first deploy.
 
 `.kamal/secrets` injects `RAILS_MASTER_KEY` from the gitignored master key and `OPENAI_API_KEY` from the environment; real values are never written into it. The `env` block also declares `APP_HOST` in clear and `SUPERADMIN_USER`, `SUPERADMIN_PASSWORD`, `ERROR_FEED_TOKEN`, `SMTP_USER_NAME` and `SMTP_PASSWORD` as secrets, which ship commented out in `.kamal/secrets`. A first deploy that leaves them out sends mailer links to `example.com`, sends no email, answers `401` on every developer panel and lets no watcher read the errors.
 

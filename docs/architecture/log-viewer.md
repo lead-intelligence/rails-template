@@ -6,7 +6,7 @@ The two sinks are plain loggers inside one `BroadcastLogger`, and `TaggedLogging
 
 Authorization goes through the gem's documented custom-auth hook rather than its built-in basic auth: the initializer disables the built-in gate and points `parent_controller` at `OnlylogsBaseController`, which only includes `SuperadminAuthentication`. The gem's own authenticate method then no-ops and the shared, deny-by-default superadmin gate does the work.
 
-`config.default_log_file_path` is deliberately an empty string, and it must stay that way. The channel's fallback for a blank requested path streams the default path with no decryption and no whitelist check, so pointing it at a real log turns the socket into an unauthenticated tail of that file. `test/channels/onlylogs_logs_channel_test.rb` guards it.
+Keep `config.default_log_file_path` an empty string. The channel's fallback for a blank requested path streams the default path with no decryption and no whitelist check, so pointing it at a real log turns the socket into an unauthenticated tail of that file. `test/channels/onlylogs_logs_channel_test.rb` guards it.
 
 Basic auth covers the HTTP surface only. The live tail runs over Action Cable and the gem's channel never checks onlylogs credentials — its boundary is the app's cable connection, which is any signed-in user given open self-registration, plus the whitelist and the encrypted file-path token. The residual risk is that a signed-in person holding a valid token, which is non-expiring and normally only rendered behind the basic-auth gate, can still stream that whitelisted file. The upstream gap to patch in renuo/onlylogs is that `Onlylogs::LogsChannel` has no `parent_controller`-equivalent hook the way the HTTP controllers do.
 
