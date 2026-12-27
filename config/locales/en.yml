@@ -17,6 +17,18 @@ en:
     attributes:
       chat:
         model: Model
+      social_links:
+        facebook: Facebook
+        google_maps: Google Maps
+        instagram: Instagram
+        linkedin: LinkedIn
+        pinterest: Pinterest
+        telegram: Telegram
+        threads: Threads
+        tiktok: TikTok
+        whatsapp: WhatsApp
+        x: X
+        youtube: YouTube
       user:
         password_challenge: Current password
         unconfirmed_email: New email address
@@ -26,6 +38,16 @@ en:
           attributes:
             model:
               unknown: is not available. Choose another one.
+        social_links:
+          attributes:
+            google_maps:
+              invalid: This link is not from Google Maps. Copy the link of your business
+                on Google Maps and paste it here.
+            whatsapp:
+              invalid: This is not a WhatsApp number or link. Type the number with
+                the country code.
+          invalid: This link is not from %{attribute}. Paste the link of your profile
+            or type your username, like @mybusiness.
   admin:
     feedbacks:
       index:
@@ -396,6 +418,7 @@ en:
       sign_in: Sign in
       sign_out: Sign out
       sign_up: Sign up
+      social_links: Social media
     notification_bell:
       aria_label: Notifications
       aria_label_unread: Notifications, %{count} unread
@@ -403,11 +426,27 @@ en:
       mark_all_read: Mark all read
       see_all: See all
       title: Notifications
+    social_links:
+      heading: Find us
+      label: "%{business} on social media"
+      link: "%{business} on %{network}"
     theme_switcher:
       dark: Dark
       label: Theme
       light: Light
       system: System
+  social_links:
+    edit:
+      intro: The networks you add show with their icon on your home page and at the
+        foot of the public pages. Leave a field empty to remove that network.
+      placeholder:
+        google_maps: Link of your business on Google Maps
+        username: "@mybusiness or the link of your profile"
+        whatsapp: Number with the country code
+      save: Save social media
+      title: Social media
+    update:
+      notice: Social media saved.
   support_chat_photos:
     create:
       too_many: You can attach up to %{count} photos to a conversation.

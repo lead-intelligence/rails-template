@@ -33,13 +33,16 @@
     <%= render "shared/navbar" unless native_app? %>
     <%= render "shared/flash" %>
     <%= render "shared/confirm_dialog" %>
-    <main class="w-full px-5 sm:px-8 flex flex-col <%= native_app? ? "native-inset" : "mt-6" %>">
+    <main class="w-full grow px-5 sm:px-8 flex flex-col <%= native_app? ? "native-inset" : "mt-6" %>">
       <%= yield %>
     </main>
 
     <% unless native_app? %>
-      <footer class="mt-auto flex items-center py-4 pl-5 sm:pl-8 <%= authenticated? ? "min-h-18 pr-36" : "pr-5 sm:pr-8" %>">
-        <%= render "shared/credits" %>
+      <footer class="mt-auto">
+        <%= yield :footer %>
+        <div class="flex items-center py-4 pl-5 sm:pl-8 <%= authenticated? ? "min-h-18 pr-36" : "pr-5 sm:pr-8" %>">
+          <%= render "shared/credits" %>
+        </div>
       </footer>
     <% end %>
 

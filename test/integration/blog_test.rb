@@ -212,4 +212,15 @@ class BlogTest < ActionDispatch::IntegrationTest
     content = "<p>#{text}</p>#{ActionText::Attachment.from_attachable(blob).to_html}"
     Railspress::Post.create!(title: "Embedded", status: :published, published_at: 1.day.ago, content: content)
   end
+
+  test "the footer of the blog and of each post shows the loaded networks" do
+    SocialLinks.create!(youtube: "@minegocio")
+    post = Railspress::Post.create!(title: "First Post", status: :published, published_at: 1.day.ago)
+
+    get blog_url
+    assert_select "footer a[href='https://www.youtube.com/@minegocio']"
+
+    get blog_post_url(post.slug)
+    assert_select "footer a[href='https://www.youtube.com/@minegocio']"
+  end
 end

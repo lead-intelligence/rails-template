@@ -17,6 +17,18 @@ es:
     attributes:
       chat:
         model: Modelo
+      social_links:
+        facebook: Facebook
+        google_maps: Google Maps
+        instagram: Instagram
+        linkedin: LinkedIn
+        pinterest: Pinterest
+        telegram: Telegram
+        threads: Threads
+        tiktok: TikTok
+        whatsapp: WhatsApp
+        x: X
+        youtube: YouTube
       user:
         password_challenge: Contraseña actual
         unconfirmed_email: Nuevo correo electrónico
@@ -26,6 +38,16 @@ es:
           attributes:
             model:
               unknown: no está disponible. Elige otro.
+        social_links:
+          attributes:
+            google_maps:
+              invalid: Ese link no es de Google Maps. Copia el link de tu negocio
+                en Google Maps y pégalo aquí.
+            whatsapp:
+              invalid: Ese no es un número ni un link de WhatsApp. Escribe el número
+                con el código del país.
+          invalid: Ese link no es de %{attribute}. Pega el link de tu perfil o escribe
+            tu usuario, como @minegocio.
   admin:
     feedbacks:
       index:
@@ -402,6 +424,7 @@ es:
       sign_in: Iniciar sesión
       sign_out: Cerrar sesión
       sign_up: Registrarse
+      social_links: Redes sociales
     notification_bell:
       aria_label: Notificaciones
       aria_label_unread: Notificaciones, %{count} sin leer
@@ -409,11 +432,27 @@ es:
       mark_all_read: Marcar todas como leídas
       see_all: Ver todas
       title: Notificaciones
+    social_links:
+      heading: Encuéntranos
+      label: Redes sociales de %{business}
+      link: "%{network} de %{business}"
     theme_switcher:
       dark: Oscuro
       label: Tema
       light: Claro
       system: Sistema
+  social_links:
+    edit:
+      intro: Las redes que cargues se ven con su ícono en tu página de inicio y al
+        pie de las páginas públicas. Deja un campo vacío para quitar esa red.
+      placeholder:
+        google_maps: Link de tu negocio en Google Maps
+        username: "@minegocio o el link de tu perfil"
+        whatsapp: Número con el código del país
+      save: Guardar redes sociales
+      title: Redes sociales
+    update:
+      notice: Redes sociales guardadas.
   support_chat_photos:
     create:
       too_many: Puedes adjuntar hasta %{count} fotos a una conversación.

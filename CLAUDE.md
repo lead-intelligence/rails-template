@@ -6,7 +6,7 @@ Rails starter template. This repo is both a working app and the template new app
 - The Ruby in `.ruby-version`, Rails 8.1.4.1, SQLite everywhere (Solid Queue/Cache/Cable). Propshaft + Importmap, no Node.
 - Tailwind v4 + DaisyUI 5 vendored in `app/assets/tailwind/`, Hotwire, Lexxy rich text, Herb renders every `.html.erb`, Lucide icons.
 - RubyLLM on OpenAI only, Schematist for structured output, Neighbor + sqlite-vec for vector search.
-- Native Rails auth, console1984, money-rails, pagy, noticed, pundit, ahoy. The last three are capability only: nothing uses them yet.
+- Native Rails auth, console1984, money-rails, pagy, pundit, noticed, ahoy. The last two are capability only: nothing uses them yet.
 - Developer panels behind one shared basic auth. RailsPress is the blog back-office; the public `/blog` is ours.
 - Spanish default, English fallback. Locale from a cookie the navbar switcher sets, else `Accept-Language`. `charco_mobile` drives native iOS and Android apps.
 - Minitest + fixtures + WebMock, cuprite system tests, axe-core, bullet, SimpleCov at 100%. Kamal deploys.
@@ -71,7 +71,7 @@ Reasons and examples: `docs/architecture/conventions.md`.
 - **Ticket lifecycle** — `Feedback#resolve!` is idempotent and closes the source conversation. → `ticket-lifecycle.md`
 - **Notifications** — zero notifiers ship; `deliver_by :database` is a deprecated no-op. → `notifications.md`
 - **Log viewer** — `default_log_file_path` MUST stay empty, or the channel streams it unchecked. → `log-viewer.md`
-- **Authorization** — zero policies ship; `pundit_user` is `Current.user`. → `authorization.md`
+- **Authorization** — one policy ships, `SocialLinksPolicy`; `pundit_user` is `Current.user`. → `authorization.md`
 - **i18n** — a key goes in BOTH locale files, then `bin/i18n-tasks normalize`; tests assert keys, never copy. → `i18n.md`
 - **Blog / content** — the admin gate is the per-app seam; `Post#excerpt` does not exist. → `blog.md`
 - **Browser errors** — JS errors land at `/errors`; the CSRF token is sent when present, never required. → `browser-errors.md`
@@ -82,5 +82,6 @@ Reasons and examples: `docs/architecture/conventions.md`.
 - **Mobile apps** — a mistyped native signal is SILENTLY ignored, so `charco_mobile check` runs in CI. → `mobile.md`
 - **Templates** — Herb makes malformed HTML a compile-time error; `herb lint` and `format` need Node. → `templates.md`
 - **Pagination** — pagy's own translator ignores `I18n.with_locale`, so it goes through Rails I18n. → `pagination.md`
+- **Social links** — one `SocialLinks` row, plural on purpose; `SocialLinksPolicy` alone says who edits it; a new network needs a column, a `NETWORKS` entry, an icon and a label in both locales. → `social-links.md`
 - **Money** — money-rails configured, nothing monetized; apps opt in per model. → `money.md`
 - **Time zones** — the browser reports each person's zone in a cookie; a job that renders a time must wrap it in `Time.use_zone(user.zone)`. → `time-zones.md`

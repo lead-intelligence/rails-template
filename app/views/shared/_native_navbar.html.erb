@@ -3,6 +3,9 @@
   <% if authenticated? %>
     <%= navbar.button title: t("shared.navbar.more"), icons: { ios: "ellipsis.circle", android: "more_horiz" } do |menu| %>
       <%= menu.item t("shared.navbar.profile"), href: edit_profile_path, icons: { ios: "person", android: "person" } %>
+      <% if policy(SocialLinks).edit? %>
+        <%= menu.item t("shared.navbar.social_links"), href: edit_social_links_path, icons: { ios: "link", android: "link" } %>
+      <% end %>
       <%= menu.item t("shared.navbar.sessions"), href: active_sessions_path, icons: { ios: "key", android: "devices" } %>
       <%= menu.item t("shared.navbar.feedback"), href: new_feedback_path, icons: { ios: "bubble.left", android: "feedback" } %>
       <%= menu.item t("shared.navbar.sign_out"), click: "#native-sign-out", icons: { ios: "rectangle.portrait.and.arrow.right", android: "logout" }, destructive: true %>
