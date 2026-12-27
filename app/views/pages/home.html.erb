@@ -1,8 +1,11 @@
 <%# What a visitor sees until the app's first delivery brings its own home page. It names the
     business and promises nothing: an app is in production from its first day. %>
 <% set_meta_tags title: t(".meta_title"), description: t(".meta_description", app_name: t("app_name")) %>
+<%= render "shared/structured_data" %>
+<% provide :footer, render("shared/footer") %>
 <section class="mx-auto flex w-full max-w-xl flex-col items-center gap-6 py-24 text-center sm:py-32">
   <h1 class="text-4xl font-bold text-balance sm:text-6xl"><%= t("app_name") %></h1>
   <p class="text-lg text-pretty text-base-content/75"><%= t(".soon") %></p>
   <%= link_to t(".sign_in"), new_session_path, class: "btn btn-ghost" %>
+  <%= render "shared/social_links", heading: true %>
 </section>

@@ -1,0 +1,29 @@
+<% set_meta_tags title: t(".title") %>
+<div class="mx-auto flex w-full max-w-md flex-col gap-6 py-10">
+  <div>
+    <h1 class="text-3xl font-bold"><%= t(".title") %></h1>
+    <p class="mt-2 text-pretty text-base-content/75"><%= t(".intro") %></p>
+  </div>
+
+  <%= form_with model: @social_links, url: admin_social_links_path, method: :patch, class: "card border border-base-300 bg-base-100 shadow-sm" do |form| %>
+    <div class="card-body gap-5">
+      <% SocialLinks::NETWORKS.each do |network, rules| %>
+        <% error = @social_links.errors[network].first %>
+        <div class="flex flex-col gap-1.5">
+          <%= form.label network, class: "flex items-center gap-2 font-medium" do %>
+            <%= social_icon network, class: "size-5" %>
+            <%= SocialLinks.human_attribute_name(network) %>
+          <% end %>
+          <%= form.text_field network, class: [ "input w-full text-base", { "input-error": error } ],
+                placeholder: t(".placeholder.#{rules.key?(:username) ? :username : network}"),
+                inputmode: ("tel" if rules.key?(:number)), autocomplete: "off", autocapitalize: "none", spellcheck: false,
+                aria: { invalid: (true if error), describedby: (form.field_id(network, :error) if error) } %>
+          <% if error %>
+            <p id="<%= form.field_id(network, :error) %>" class="text-sm text-error"><%= error %></p>
+          <% end %>
+        </div>
+      <% end %>
+      <%= form.submit t(".save"), class: "btn btn-primary w-full mt-2" %>
+    </div>
+  <% end %>
+</div>

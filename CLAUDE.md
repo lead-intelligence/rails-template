@@ -58,7 +58,7 @@ Reasons and examples: `docs/architecture/conventions.md`.
 - **Semantic search** — the embedding callback is guarded by its source changing, or it re-enqueues forever. → `semantic-search.md`
 - **Rich text** — Lexxy monkey-patches `rich_text_area` on Rails 8.1; re-check after every upgrade. → `rich-text.md`
 - **Console auditing** — needs Active Record encryption; a new app generates its own credentials. → `console-auditing.md`
-- **Superadmin panels** — one concern gates eight surfaces, deny-by-default: unconfigured means 401. → `superadmin-panels.md`
+- **Superadmin panels** — one concern gates nine surfaces, deny-by-default: unconfigured means 401. → `superadmin-panels.md`
 - **Design** — the accessibility gate decides the palette, and the neutrals fail first. → `design.md`
 - **Documentation site** — `/docs` renders these pages; `Doc.find` only matches listed slugs. → `docs-site.md`
 - **Background jobs** — Solid Queue runs inside Puma; a second supervisor runs every job twice. → `background-jobs.md`
@@ -82,5 +82,6 @@ Reasons and examples: `docs/architecture/conventions.md`.
 - **Mobile apps** — a mistyped native signal is SILENTLY ignored, so `charco_mobile check` runs in CI. → `mobile.md`
 - **Templates** — Herb makes malformed HTML a compile-time error; `herb lint` and `format` need Node. → `templates.md`
 - **Pagination** — pagy's own translator ignores `I18n.with_locale`, so it goes through Rails I18n. → `pagination.md`
+- **Social links** — one `SocialLinks` row, plural on purpose; a new network needs a column, a `NETWORKS` entry, an icon and a label in both locales. → `social-links.md`
 - **Money** — money-rails configured, nothing monetized; apps opt in per model. → `money.md`
 - **Time zones** — the browser reports each person's zone in a cookie; a job that renders a time must wrap it in `Time.use_zone(user.zone)`. → `time-zones.md`

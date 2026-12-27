@@ -124,6 +124,7 @@ All behind the one superadmin login, except where noted.
 | `/errors` | Server and browser errors (Solid Errors) |
 | `/onlylogs` | Live production log |
 | `/admin/feedbacks` | Open tickets, with a Resolve button |
+| `/admin/social_links` | The social networks the public pages link to |
 | `/models` | The AI models RubyLLM knows |
 | `/railspress/admin` | Blog back-office |
 | `/docs` | This README, `CLAUDE.md` and `docs/architecture/` |

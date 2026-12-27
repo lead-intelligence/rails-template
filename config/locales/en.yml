@@ -17,6 +17,18 @@ en:
     attributes:
       chat:
         model: Model
+      social_links:
+        facebook: Facebook
+        google_maps: Google Maps
+        instagram: Instagram
+        linkedin: LinkedIn
+        pinterest: Pinterest
+        telegram: Telegram
+        threads: Threads
+        tiktok: TikTok
+        whatsapp: WhatsApp
+        x: X
+        youtube: YouTube
       user:
         password_challenge: Current password
         unconfirmed_email: New email address
@@ -26,6 +38,16 @@ en:
           attributes:
             model:
               unknown: is not available. Choose another one.
+        social_links:
+          attributes:
+            google_maps:
+              invalid: This link is not from Google Maps. Copy the link of your business
+                on Google Maps and paste it here.
+            whatsapp:
+              invalid: This is not a WhatsApp number or link. Type the number with
+                the country code.
+          invalid: This link is not from %{attribute}. Paste the link of your profile
+            or type your username, like @mybusiness.
   admin:
     feedbacks:
       index:
@@ -39,6 +61,18 @@ en:
         title: Feedback tickets
       resolve:
         notice: Ticket resolved.
+    social_links:
+      edit:
+        intro: The networks you add show with their icon on your home page and at
+          the foot of the public pages. Leave a field empty to remove that network.
+        placeholder:
+          google_maps: Link of your business on Google Maps
+          username: "@mybusiness or the link of your profile"
+          whatsapp: Number with the country code
+        save: Save social media
+        title: Social media
+      update:
+        notice: Social media saved.
   app_name: Charco Template
   authorization:
     not_authorized: You are not authorized to perform this action.
@@ -378,6 +412,8 @@ en:
       confirm: Confirm
     flash:
       dismiss: Dismiss
+    footer:
+      copyright: "© %{year} %{app_name}"
     locale_switcher:
       label: Language
     navbar:
@@ -397,6 +433,10 @@ en:
       mark_all_read: Mark all read
       see_all: See all
       title: Notifications
+    social_links:
+      heading: Find us
+      label: "%{business} on social media"
+      link: "%{business} on %{network}"
     theme_switcher:
       dark: Dark
       label: Theme

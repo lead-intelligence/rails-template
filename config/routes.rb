@@ -40,6 +40,7 @@ Rails.application.routes.draw do
   get "feedback/photos/:signed_id", to: "feedback_photos#show", as: :feedback_photo
 
   namespace :admin do
+    resource :social_links, only: %i[ edit update ]
     resources :feedbacks, only: [ :index ] do
       member do
         patch :resolve

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_24_105634) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_27_173551) do
   create_table "action_push_native_devices", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.string "name"
@@ -599,6 +599,22 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_24_105634) do
     t.integer "user_id", null: false
     t.index ["updated_at"], name: "index_sessions_on_updated_at"
     t.index ["user_id"], name: "index_sessions_on_user_id"
+  end
+
+  create_table "social_links", force: :cascade do |t|
+    t.string "instagram"
+    t.string "facebook"
+    t.string "whatsapp"
+    t.string "tiktok"
+    t.string "youtube"
+    t.string "x"
+    t.string "linkedin"
+    t.string "pinterest"
+    t.string "telegram"
+    t.string "threads"
+    t.string "google_maps"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
   end
 
   create_table "solid_errors", force: :cascade do |t|
