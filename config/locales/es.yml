@@ -40,6 +40,7 @@ es:
       resolve:
         notice: Ticket resuelto.
   app_name: Charco Template
+  app_tagline: Sitio oficial
   authorization:
     not_authorized: No estás autorizado para realizar esta acción.
   blog:
@@ -295,10 +296,10 @@ es:
       empty: Estás al día.
       mark_all_read: Marcar todo como leído
       title: Notificaciones
+  og_locale: es_ES
   pages:
     home:
       meta_description: El sitio de %{app_name}
-      meta_title: Inicio
       sign_in: Ya tengo cuenta
       soon: Estamos preparando este sitio.
   passwords:
