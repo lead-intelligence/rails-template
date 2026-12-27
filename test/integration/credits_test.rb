@@ -10,7 +10,8 @@ class CreditsTest < ActionDispatch::IntegrationTest
       get root_url
     end
 
-    assert_select "footer", text: credit_line(:es) do
+    assert_equal credit_line(:es), css_select("footer").text.squish
+    assert_select "footer" do
       assert_select "a[href='https://atelier.flumini.cloud'][target='_blank'][rel='nofollow noopener']", text: I18n.t("shared.credits.atelier")
       assert_select "a[href='https://costanzo.dev'][target='_blank'][rel='nofollow noopener']", text: I18n.t("shared.credits.author")
       assert_select "a", count: 2
@@ -30,7 +31,7 @@ class CreditsTest < ActionDispatch::IntegrationTest
       get root_url, headers: { "Accept-Language" => "en" }
     end
 
-    assert_select "footer", text: credit_line(:en)
+    assert_equal credit_line(:en), css_select("footer").text.squish
   end
 
   test "the native app shows no credit, signed out or in" do
@@ -57,8 +58,8 @@ class CreditsTest < ActionDispatch::IntegrationTest
 
   def credit_line(locale)
     I18n.with_locale(locale) do
-      I18n.t("shared.credits.line_html", year: 2031, app: I18n.t("app_name"),
-        atelier: I18n.t("shared.credits.atelier"), author: I18n.t("shared.credits.author"))
+      [ I18n.t("shared.credits.copyright", year: 2031, app: I18n.t("app_name")),
+        I18n.t("shared.credits.line_html", atelier: I18n.t("shared.credits.atelier"), author: I18n.t("shared.credits.author")) ].join(" · ")
     end
   end
 end

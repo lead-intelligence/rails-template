@@ -380,7 +380,8 @@ en:
     credits:
       atelier: Atelier
       author: Bruno Costanzo
-      line_html: "© %{year} %{app} · Developed on %{atelier}, software by %{author}"
+      copyright: "© %{year} %{app}"
+      line_html: Developed on %{atelier}, software by %{author}
     flash:
       dismiss: Dismiss
     locale_switcher:

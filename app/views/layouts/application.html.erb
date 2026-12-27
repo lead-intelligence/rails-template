@@ -38,7 +38,7 @@
     </main>
 
     <% unless native_app? %>
-      <footer class="mt-auto px-5 pt-10 text-center sm:px-8 <%= authenticated? ? "pb-20" : "pb-6" %>">
+      <footer class="mt-auto flex items-center py-4 pl-5 sm:pl-8 <%= authenticated? ? "min-h-18 pr-36" : "pr-5 sm:pr-8" %>">
         <%= render "shared/credits" %>
       </footer>
     <% end %>
