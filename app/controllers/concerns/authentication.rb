@@ -18,6 +18,7 @@ module Authentication
     end
 
     def require_authentication
+      set_meta_tags noindex: true
       resume_session || request_authentication
     end
 

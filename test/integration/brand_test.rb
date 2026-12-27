@@ -20,7 +20,7 @@ class BrandTest < ActionDispatch::IntegrationTest
     with_app_name("Ana's") do
       get root_path
 
-      assert_select "title", text: /\| Ana's\z/
+      assert_select "title", text: /\AAna's — /
     end
   end
 

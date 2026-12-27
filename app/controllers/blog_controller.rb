@@ -20,6 +20,7 @@ class BlogController < ApplicationController
       title: @post.meta_title.presence || @post.title,
       description: @post.meta_description.presence || plain_text_description
     )
+    set_meta_tags og: { image: { _: url_for(@post.header_image), alt: @post.title } } if @post.header_image.attached?
   end
 
   private
