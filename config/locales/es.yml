@@ -30,7 +30,11 @@ es:
         x: X
         youtube: YouTube
       user:
+        email_address: Correo electrónico
+        name: Nombre
+        password: Contraseña
         password_challenge: Contraseña actual
+        password_confirmation: Confirmación de la contraseña
         unconfirmed_email: Nuevo correo electrónico
     errors:
       models:
@@ -211,7 +215,8 @@ es:
       notice: Te enviamos un correo de confirmación. Revisa tu bandeja para activar
         tu cuenta.
     new:
-      email_placeholder: Ingresa tu correo electrónico
+      email_placeholder: nombre@ejemplo.com
+      lead: Escribe tu correo y te enviamos de nuevo el enlace para confirmarlo.
       submit: Reenviar correo de confirmación
       title: Reenviar confirmación
     rate_limit: Inténtalo de nuevo más tarde.
@@ -244,6 +249,8 @@ es:
       title: Comentarios
     rate_limit: Inténtalo de nuevo más tarde.
   layouts:
+    auth:
+      back: Volver a la portada
     docs:
       brand: Documentación
       close: Cerrar
@@ -329,13 +336,15 @@ es:
       notice: Enviamos las instrucciones para restablecer la contraseña (si existe
         un usuario con ese correo electrónico).
     edit:
-      password_confirmation_placeholder: Repite la nueva contraseña
-      password_placeholder: Ingresa la nueva contraseña
+      lead: Elige la nueva contraseña de tu cuenta.
+      password_confirmation_label: Repite la nueva contraseña
+      password_label: Nueva contraseña
       save: Guardar
       title: Actualiza tu contraseña
     invalid_token: El enlace para restablecer la contraseña no es válido o ha expirado.
     new:
-      email_placeholder: Ingresa tu correo electrónico
+      email_placeholder: nombre@ejemplo.com
+      lead: Escribe tu correo y te enviamos un enlace para elegir una contraseña nueva.
       submit: Enviar instrucciones por correo
       title: "¿Olvidaste tu contraseña?"
     rate_limit: Inténtalo de nuevo más tarde.
@@ -385,7 +394,12 @@ es:
       notice: Cerramos tu cuenta. Todos sus datos se borran de forma permanente en
         los próximos minutos.
     new:
+      email_placeholder: nombre@ejemplo.com
+      have_account: "¿Ya tienes cuenta?"
+      lead: Regístrate con tu correo para empezar.
       meta_title: Registrarse
+      password_confirmation_label: Repite la contraseña
+      sign_in: Inicia sesión
       sign_up: Registrarse
       title: Crea tu cuenta
     rate_limit: Inténtalo de nuevo más tarde.
@@ -394,10 +408,12 @@ es:
       alert: Prueba con otro correo electrónico o contraseña.
       unconfirmed: Confirma tu correo electrónico antes de iniciar sesión.
     new:
-      email_placeholder: Ingresa tu correo electrónico
+      email_placeholder: nombre@ejemplo.com
       forgot_password: "¿Olvidaste tu contraseña?"
-      password_placeholder: Ingresa tu contraseña
+      lead: Entra con tu correo y tu contraseña.
+      no_account: "¿No tienes cuenta?"
       sign_in: Iniciar sesión
+      sign_up: Crea tu cuenta
       title: Iniciar sesión
     rate_limit: Inténtalo de nuevo más tarde.
   shared:

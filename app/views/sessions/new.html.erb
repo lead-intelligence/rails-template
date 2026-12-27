@@ -1,16 +1,18 @@
 <%= native_form_tag %>
-<div class="flex justify-center py-16">
-  <div class="card border border-base-300 bg-base-100 shadow-sm w-full max-w-md">
-    <div class="card-body">
-      <h1 class="card-title"><%= t(".title") %></h1>
-      <%= form_with url: session_url do |form| %>
-        <%= form.email_field :email_address, required: true, autofocus: true, autocomplete: "username", placeholder: t(".email_placeholder"), value: params[:email_address], class: "input input-bordered w-full" %>
-        <%= form.password_field :password, required: true, autocomplete: "current-password", placeholder: t(".password_placeholder"), maxlength: 72, class: "input input-bordered w-full mt-4" %>
-        <%= form.submit t(".sign_in"), class: "btn btn-primary w-full mt-4" %>
-      <% end %>
-      <div class="text-center mt-4">
-        <%= link_to t(".forgot_password"), new_password_path, class: "link" %>
-      </div>
-    </div>
+<h1 class="text-2xl font-bold"><%= t(".title") %></h1>
+<p class="mt-1 text-base-content/80"><%= t(".lead") %></p>
+<%= form_with url: session_url, class: "mt-6 flex flex-col gap-4" do |form| %>
+  <div class="flex flex-col gap-1.5">
+    <%= form.label :email_address, User.human_attribute_name(:email_address), class: "text-sm font-medium" %>
+    <%= form.email_field :email_address, required: true, autofocus: true, autocomplete: "username", placeholder: t(".email_placeholder"), value: params[:email_address], class: "input w-full text-base" %>
   </div>
-</div>
+  <div class="flex flex-col gap-1.5">
+    <div class="flex items-baseline justify-between gap-3">
+      <%= form.label :password, User.human_attribute_name(:password), class: "text-sm font-medium" %>
+      <%= link_to t(".forgot_password"), new_password_path, class: "link link-primary text-sm" %>
+    </div>
+    <%= form.password_field :password, required: true, autocomplete: "current-password", maxlength: 72, class: "input w-full text-base" %>
+  </div>
+  <%= form.submit t(".sign_in"), class: "btn btn-primary mt-2 w-full" %>
+<% end %>
+<p class="mt-6 text-sm"><%= t(".no_account") %> <%= link_to t(".sign_up"), new_registration_path, class: "link link-primary" %></p>
