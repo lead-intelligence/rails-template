@@ -144,6 +144,18 @@ class BlogTest < ActionDispatch::IntegrationTest
     assert_select "title", text: /Custom SEO title/
   end
 
+  test "show shares the post's header image, described by its title, on the large card" do
+    post = Railspress::Post.create!(title: "Photo Post", status: :published, published_at: 1.day.ago, content: "Some body")
+    post.header_image.attach(io: File.open(Rails.root.join("test/fixtures/files/avatar.png")), filename: "header.png", content_type: "image/png")
+
+    get blog_post_url(post.slug)
+
+    assert_match %r{\Ahttp://www\.example\.com/rails/active_storage/.+/header\.png\z}, css_select("meta[property='og:image']").sole["content"]
+    assert_select "meta[property='og:image:alt'][content='Photo Post']"
+    assert_select "meta[name='twitter:card'][content='summary_large_image']"
+    assert_select "link[rel='canonical'][href=?]", blog_post_url(post.slug)
+  end
+
   test "show falls back to the title and excerpt for SEO when meta fields are blank" do
     post = Railspress::Post.create!(title: "Plain Post", status: :published, published_at: 1.day.ago, content: "Some body")
 
