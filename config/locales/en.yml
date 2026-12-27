@@ -30,7 +30,11 @@ en:
         x: X
         youtube: YouTube
       user:
+        email_address: Email address
+        name: Name
+        password: Password
         password_challenge: Current password
+        password_confirmation: Password confirmation
         unconfirmed_email: New email address
     errors:
       models:
@@ -207,7 +211,8 @@ en:
     create:
       notice: Confirmation email sent. Check your inbox to activate your account.
     new:
-      email_placeholder: Enter your email address
+      email_placeholder: name@example.com
+      lead: Enter your email and we send you the confirmation link again.
       submit: Resend confirmation email
       title: Resend confirmation
     rate_limit: Try again later.
@@ -240,6 +245,8 @@ en:
       title: Feedback
     rate_limit: Try again later.
   layouts:
+    auth:
+      back: Back to home
     docs:
       brand: Documentation
       close: Close
@@ -324,13 +331,15 @@ en:
     create:
       notice: Password reset instructions sent (if user with that email address exists).
     edit:
-      password_confirmation_placeholder: Repeat new password
-      password_placeholder: Enter new password
+      lead: Choose the new password of your account.
+      password_confirmation_label: Repeat the new password
+      password_label: New password
       save: Save
       title: Update your password
     invalid_token: Password reset link is invalid or has expired.
     new:
-      email_placeholder: Enter your email address
+      email_placeholder: name@example.com
+      lead: Enter your email and we send you a link to choose a new password.
       submit: Email reset instructions
       title: Forgot your password?
     rate_limit: Try again later.
@@ -379,7 +388,12 @@ en:
       error: Account not deleted — check the confirmation phrase and your password.
       notice: Your account is closed. All its data is permanently erased within minutes.
     new:
+      email_placeholder: name@example.com
+      have_account: Already have an account?
+      lead: Sign up with your email to get started.
       meta_title: Sign up
+      password_confirmation_label: Repeat the password
+      sign_in: Sign in
       sign_up: Sign up
       title: Create your account
     rate_limit: Try again later.
@@ -388,10 +402,12 @@ en:
       alert: Try another email address or password.
       unconfirmed: Please confirm your email address before signing in.
     new:
-      email_placeholder: Enter your email address
+      email_placeholder: name@example.com
       forgot_password: Forgot password?
-      password_placeholder: Enter your password
+      lead: Sign in with your email and your password.
+      no_account: Don't have an account?
       sign_in: Sign in
+      sign_up: Create your account
       title: Sign in
     rate_limit: Try again later.
   shared:

@@ -28,7 +28,7 @@ The search index is a `<script type="application/json">` data island built by `D
 
 ## Layout and accessibility
 
-`layouts/docs.html.erb` is a layout of its own, so the application navbar, the flash and the support widget stay out of the documentation; the credit footer is the one piece both layouts share (see brand.md). The sidebar arrives through `content_for :sidebar`, which tells a page (drawer and sidebar) from the landing (hero and cards) without a second layout.
+`layouts/docs.html.erb` is a layout of its own, so the application navbar, the flash and the support widget stay out of the documentation; the credit footer is the one piece it shares with the other layouts (see brand.md). The sidebar arrives through `content_for :sidebar`, which tells a page (drawer and sidebar) from the landing (hero and cards) without a second layout.
 
 Prose styling is `@layer components` in `app/assets/tailwind/application.css`, keyed on `.docs` and written against DaisyUI tokens, because no typography plugin is vendored. Links there are underlined in the primary colour rather than coloured with it: the primary token does not reach the contrast ratio against the page background in the dark theme, and every audit of a page full of links fails on it.
 

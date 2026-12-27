@@ -3,7 +3,7 @@
     <%= lucide_icon "sun-moon", class: "size-5", "aria-hidden": true %>
     <span class="sr-only"><%= t("shared.theme_switcher.label") %></span>
   </summary>
-  <ul class="menu dropdown-content z-40 mt-2 w-40 rounded-box border border-base-300 bg-base-100 p-1.5 shadow-lg">
+  <ul class="menu dropdown-content z-40 mt-2 w-40 rounded-box border border-base-300 bg-base-100 p-1.5 text-base-content shadow-lg">
     <% ThemeHelper::THEMES.each do |theme, icon| %>
       <li>
         <label class="has-checked:bg-base-200 has-checked:font-semibold has-focus-visible:outline-2">

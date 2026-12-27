@@ -27,3 +27,7 @@ A page box that centres itself under `main` needs `w-full` beside `max-w-*` and 
 The navbar is sticky at `z-30` and its dropdowns open at `z-40`, so anything that floats over the top of the page needs a higher layer. The flash toast sits at `z-50`; under the navbar its dismiss button cannot be clicked.
 
 Tailwind generates CSS only for class names it finds under `app/`: `application.css` imports it with `source(none)` and adds that one directory. A class written anywhere else, such as a Markdown page, a test or a locale file, produces no CSS. Automatic detection would scan the whole repository, and every DaisyUI component a doc page names in prose (steps, tabs, tooltip, range) would ship to every visitor.
+
+## Entry pages
+
+The entry pages (sign in, sign up, both password screens and the confirmation resend) share `app/views/layouts/auth.html.erb`, which each of their four controllers asks for with one `layout "auth"` line. It takes everything from the app: `app_name`, `app_tagline`, the logo partial on a `base-100` plate, the switchers and the credit line. On a computer the brand fills the left half and the form the right; on a phone the brand is a strip above the form. Without a photo the brand half is the `.auth-cover` signature in `app/assets/tailwind/application.css`: `primary` with a dot grid, an `accent` glow and two rings, theme colours only. A photo at `public/cover.webp`, or else `public/cover.jpg`, replaces it under a dark scrim that keeps the text legible. An app with entry pages of its own deletes those `layout` lines.
