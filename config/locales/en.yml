@@ -62,6 +62,7 @@ en:
       resolve:
         notice: Ticket resolved.
   app_name: Charco Template
+  app_tagline: Official site
   authorization:
     not_authorized: You are not authorized to perform this action.
   blog:
@@ -313,10 +314,10 @@ en:
       empty: You're all caught up.
       mark_all_read: Mark all read
       title: Notifications
+  og_locale: en_US
   pages:
     home:
       meta_description: The site of %{app_name}
-      meta_title: Home
       sign_in: I have an account
       soon: We are getting this site ready.
   passwords:
@@ -398,10 +399,13 @@ en:
       cancel: Cancel
       close: close
       confirm: Confirm
+    credits:
+      atelier: Atelier
+      author: Bruno Costanzo
+      copyright: "© %{year} %{app}"
+      line_html: Developed on %{atelier}, software by %{author}
     flash:
       dismiss: Dismiss
-    footer:
-      copyright: "© %{year} %{app_name}"
     locale_switcher:
       label: Language
     navbar:

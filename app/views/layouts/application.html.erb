@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="<%= I18n.locale %>">
   <head>
-    <%= display_meta_tags site: t("app_name"), reverse: true %>
+    <%= display_meta_tags default_meta_tags %>
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="application-name" content="<%= t("app_name") %>">
@@ -36,7 +36,15 @@
     <main class="w-full grow px-5 sm:px-8 flex flex-col <%= native_app? ? "native-inset" : "mt-6" %>">
       <%= yield %>
     </main>
-    <%= yield :footer %>
+
+    <% unless native_app? %>
+      <footer class="mt-auto">
+        <%= yield :footer %>
+        <div class="flex items-center py-4 pl-5 sm:pl-8 <%= authenticated? ? "min-h-18 pr-36" : "pr-5 sm:pr-8" %>">
+          <%= render "shared/credits" %>
+        </div>
+      </footer>
+    <% end %>
 
     <% if authenticated? %>
       <%= render "support_chats/widget" %>

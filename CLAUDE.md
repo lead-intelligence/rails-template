@@ -75,7 +75,7 @@ Reasons and examples: `docs/architecture/conventions.md`.
 - **i18n** — a key goes in BOTH locale files, then `bin/i18n-tasks normalize`; tests assert keys, never copy. → `i18n.md`
 - **Blog / content** — the admin gate is the per-app seam; `Post#excerpt` does not exist. → `blog.md`
 - **Browser errors** — JS errors land at `/errors`; the CSRF token is sent when present, never required. → `browser-errors.md`
-- **Sitemap / robots** — dynamic, because `Sitemap:` needs an absolute URL. → `sitemap-robots.md`
+- **Sitemap / robots / share cards** — dynamic, because `Sitemap:` needs an absolute URL; what a page sets with `set_meta_tags` beats the layout defaults. → `sitemap-robots.md`
 - **Deploy** — Kamal with UPPERCASE placeholders; the `storage/` volume is mandatory. → `deploy.md`
 - **Backups** — the restic accessory refuses to boot until its repository and secrets are set. → `backups.md`
 - **Security headers / CSP** — strict nonce-based scripts, inline styles allowed, in every environment. → `security-headers.md`

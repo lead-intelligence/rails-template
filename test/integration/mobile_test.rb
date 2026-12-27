@@ -121,7 +121,7 @@ class MobileNavbarTest < ActionDispatch::IntegrationTest
 
   test "a signed-out page titles the bar and offers sign in" do
     get root_url, headers: NATIVE
-    assert_select "[data-native-navbar='#{I18n.t("pages.home.meta_title")}']"
+    assert_select "[data-native-navbar='#{I18n.t("app_name")}']"
     assert_select "[data-native-button][data-native-title='#{I18n.t("shared.navbar.sign_in")}'][data-native-href='#{new_session_path}']"
     assert_select "[data-native-menu-item]", false
   end

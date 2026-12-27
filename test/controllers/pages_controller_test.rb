@@ -6,7 +6,7 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
   test "home is public and renders meta title" do
     get root_url
     assert_response :success
-    assert_select "title", "#{I18n.t('pages.home.meta_title')} | #{I18n.t('app_name')}"
+    assert_select "title", "#{I18n.t('app_name')} — #{I18n.t('app_tagline')}"
   end
 
   test "home sends a signed-in user to the signed-in home" do
@@ -23,6 +23,7 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
     assert_select "section h2", I18n.t("shared.social_links.heading")
     assert_select "section a[href='https://www.instagram.com/minegocio'][target=_blank][rel=noopener]" \
       "[aria-label=?]", I18n.t("shared.social_links.link", network: "Instagram", business: I18n.t("app_name"))
+    assert_select "footer", 1
     assert_select "footer a[href='https://wa.me/5491112345678'][target=_blank]"
     assert_select "a[href*='tiktok']", false
     assert_select "a[target=_blank] svg[aria-hidden=true]", 4
@@ -35,7 +36,8 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
 
     assert_select "h2", false
     assert_select "ul[aria-label=?]", I18n.t("shared.social_links.label", business: I18n.t("app_name")), false
-    assert_select "footer", text: I18n.t("shared.footer.copyright", year: Date.current.year, app_name: I18n.t("app_name"))
+    assert_select "footer > *", 1
+    assert_select "footer p span", I18n.t("shared.credits.copyright", year: Time.current.year, app: I18n.t("app_name"))
   end
 
   test "home tells search engines the business and its profiles, without WhatsApp" do
