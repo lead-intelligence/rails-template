@@ -11,10 +11,6 @@ module Template
     STARTING_SECTION = /^## Starting a new app\n\n.*?\n\n(?=## )/m
     CLAUDE_INTRO = /^Rails starter template\.[^\n]*\n/
     CLAUDE_COMMANDS = /^- `bin\/(?:rename|smoke-rename|spawn|children)(?![\w-])[^\n]*\n(?:[ \t]+[^\n]*\n)*/
-    CLAUDE_CI_CLAUSE = ", `bin/smoke-rename`"
-    CLAUDE_STEP_COUNT = "ten steps"
-    CHILD_STEP_COUNT = "nine steps"
-    CLAUDE_CI_BULLET_LINE = /^.*#{Regexp.escape(CLAUDE_STEP_COUNT)}.*\n/
     TEMPLATE_URL = "https://github.com/bruno-costanzo/rails-template"
     TEMPLATE_SLUG = "rails-template"
 
@@ -62,9 +58,7 @@ module Template
     end
 
     def clean_claude(content)
-      content = content.sub(CLAUDE_INTRO, claude_intro)
-      content = content.sub(CLAUDE_CI_BULLET_LINE) { |line| line.sub(CLAUDE_CI_CLAUSE, "").sub(CLAUDE_STEP_COUNT, CHILD_STEP_COUNT) }
-      content.gsub(CLAUDE_COMMANDS, "")
+      content.sub(CLAUDE_INTRO, claude_intro).gsub(CLAUDE_COMMANDS, "")
     end
 
     def claude_intro

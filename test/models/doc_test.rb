@@ -42,7 +42,7 @@ class DocTest < ActiveSupport::TestCase
     doc = Doc.find("architecture/superadmin-panels")
 
     assert_equal "Superadmin panels", doc.title
-    assert_match(/gated by ONE shared HTTP basic-auth credential pair/, doc.summary)
+    assert_match(/gated by one shared HTTP basic-auth credential pair/, doc.summary)
   end
 
   test "the guides get distinct titles instead of their shared heading" do
