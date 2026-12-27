@@ -1,6 +1,6 @@
 # Authorization
 
-pundit is installed, and **the app ships one concrete policy**: `SocialLinksPolicy`, which says who may edit the business's social links (see social-links.md). Everywhere else, scoping through `Current.user` remains the authorization until an app needs roles or shared resources.
+pundit is installed, and the app ships one concrete policy: `SocialLinksPolicy`, which says who may edit the business's social links (see social-links.md). Everywhere else, scoping through `Current.user` remains the authorization until an app needs roles or shared resources.
 
 `ApplicationController` includes `Pundit::Authorization`, overrides `pundit_user` to return `Current.user` — pundit defaults to a `current_user` method this app does not define — and rescues `Pundit::NotAuthorizedError` by redirecting back, falling back to the root path, with an alert. `ApplicationPolicy` (`app/policies/application_policy.rb`) is the generator's default-deny base with its comments stripped.
 

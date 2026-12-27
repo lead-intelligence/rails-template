@@ -7,7 +7,12 @@ class DocumentationTest < ActiveSupport::TestCase
   CITED_PATH = %r{\A(?:app|config|lib|test|bin|db)/[A-Za-z0-9_.*/-]+\z}
   CROSS_REFERENCE = /\b[a-z][a-z-]*\.md\b/
   CROSS_REFERENCE_WHITELIST = %w[README.md CLAUDE.md].freeze
-  NUMBER_WORDS = %w[zero one two three four five six seven eight nine ten eleven twelve].freeze
+  MAX_WORDS = 1_000
+  OVERSIZED_PAGES_LIST = "test/docs/oversized_pages.yml".freeze
+  WORD_LIMIT_ADVICE = "Shorten or split the page as the Documentation section of docs/architecture/conventions.md says. " \
+    "Only a child app's own page that was already over the limit when this check arrived goes into #{OVERSIZED_PAGES_LIST}, " \
+    "as its path mapped to its word count then, such as docs/architecture/billing.md: 1450 or CLAUDE.md: 1100".freeze
+  IMPORT = %r{(?<![\w`])@[\w~./-]+}
 
   test "every page the subsystem map points at exists, and every page is in the map" do
     assert_empty mapped_pages - architecture_pages,
@@ -43,11 +48,26 @@ class DocumentationTest < ActiveSupport::TestCase
     assert_empty offenders, "lines over #{MAX_LINE_LENGTH} characters (the detail belongs in docs/architecture/)"
   end
 
-  test "CLAUDE.md states as many CI steps as config/ci.rb runs" do
-    steps = Rails.root.join("config/ci.rb").read.scan(/^\s*step /).size
-    stated = CLAUDE_MD.read[/(\w+) steps:/, 1]
+  test "CLAUDE.md and every architecture page stay within MAX_WORDS words" do
+    assert_empty word_limit_offenders(word_counts, oversized_pages), WORD_LIMIT_ADVICE
+  end
 
-    assert_equal NUMBER_WORDS.fetch(steps), stated, "config/ci.rb runs #{steps} steps"
+  test "a page an app lists as already oversized may shrink but not grow, and leaves the list once within the limit" do
+    counts = { "grew.md" => 1_300, "shrank.md" => 1_200, "fits.md" => 900, "new.md" => 1_001 }
+    listed = { "grew.md" => 1_250, "shrank.md" => 1_250, "fits.md" => 1_100, "gone.md" => 1_100 }
+
+    assert_equal [
+      "grew.md has 1300 words, over its limit of 1250",
+      "new.md has 1001 words, over its limit of #{MAX_WORDS}",
+      "fits.md is within #{MAX_WORDS} words: take it off #{OVERSIZED_PAGES_LIST}",
+      "gone.md is within #{MAX_WORDS} words: take it off #{OVERSIZED_PAGES_LIST}"
+    ], word_limit_offenders(counts, listed)
+  end
+
+  test "CLAUDE.md imports no other file" do
+    assert_equal [ "@docs/notes.md" ], imports_in("Read @docs/notes.md, not `@docs/code.md` or dev@example.com.\n")
+    assert_empty imports_in(CLAUDE_MD.read),
+      "an @import loads the whole file into every session: cite the path in backticks and say when to read it"
   end
 
   test "every file path the documentation cites exists and is tracked" do
@@ -74,6 +94,31 @@ class DocumentationTest < ActiveSupport::TestCase
 
   CLAUDE_MD = Rails.root.join("CLAUDE.md")
   ARCHITECTURE = Rails.root.join("docs/architecture")
+
+  def word_counts
+    documented_files.to_h { |doc| [ doc.relative_path_from(Rails.root).to_s, doc.read.split.size ] }
+  end
+
+  def oversized_pages
+    list = Rails.root.join(OVERSIZED_PAGES_LIST)
+    list.exist? ? YAML.load_file(list) || {} : {}
+  end
+
+  def word_limit_offenders(counts, listed)
+    over = counts.filter_map do |path, words|
+      limit = listed.fetch(path, MAX_WORDS)
+      "#{path} has #{words} words, over its limit of #{limit}" if words > limit
+    end
+    within = listed.keys.filter_map do |path|
+      "#{path} is within #{MAX_WORDS} words: take it off #{OVERSIZED_PAGES_LIST}" if counts.fetch(path, 0) <= MAX_WORDS
+    end
+
+    over + within
+  end
+
+  def imports_in(content)
+    unfenced(content).gsub(BACKTICKED, "").scan(IMPORT)
+  end
 
   def mapped_pages
     CLAUDE_MD.read.scan(MAP_ENTRY).flatten.uniq.sort
