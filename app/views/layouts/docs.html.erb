@@ -13,7 +13,7 @@
     <%= javascript_importmap_tags %>
   </head>
 
-  <body class="min-h-screen bg-base-100" data-controller="docs-search">
+  <body class="flex min-h-screen flex-col bg-base-100" data-controller="docs-search">
     <%= render "docs/topbar", sidebar: content_for?(:sidebar) %>
 
     <% if content_for?(:sidebar) %>
@@ -32,6 +32,10 @@
     <% else %>
       <main><%= yield %></main>
     <% end %>
+
+    <footer class="mt-auto p-4">
+      <%= render "shared/credits" %>
+    </footer>
 
     <%= render "docs/search" %>
   </body>

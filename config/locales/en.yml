@@ -377,6 +377,11 @@ en:
       cancel: Cancel
       close: close
       confirm: Confirm
+    credits:
+      atelier: Atelier
+      author: Bruno Costanzo
+      copyright: "© %{year} %{app}"
+      line_html: Developed on %{atelier}, software by %{author}
     flash:
       dismiss: Dismiss
     locale_switcher:

@@ -28,4 +28,4 @@ The topbar's menu control (`app/views/docs/_topbar.html.erb`) is a `<label>` for
 
 Code blocks wrap instead of scrolling sideways. A `pre` that scrolls horizontally is a scrollable region a keyboard cannot reach, which axe reports on any screen narrow enough for a line to overflow.
 
-`layouts/docs.html.erb` is a layout of its own, so the application navbar, the flash and the support widget stay out of the documentation. The sidebar arrives through `content_for :sidebar`, which is what distinguishes a page (drawer plus sidebar) from the landing (hero plus cards) without a second layout.
+`layouts/docs.html.erb` is a layout of its own, so the application navbar, the flash and the support widget stay out of the documentation. The credit footer is the one piece both layouts share (see design.md). The sidebar arrives through `content_for :sidebar`, which is what distinguishes a page (drawer plus sidebar) from the landing (hero plus cards) without a second layout.
