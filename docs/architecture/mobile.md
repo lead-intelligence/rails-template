@@ -12,7 +12,7 @@ The identity tag renders on every page, signed out included. The absence or the 
 
 `native-hidden` and `native-only` are inverses from the gem's stylesheet: the first hides an element in the app, the second in the browser. Both keep the element in the DOM, so a native menu can still click a hidden web button, a hidden search form still submits, and a scan button still has a label for the accessibility audit.
 
-The layout hides the web navbar and the credit footer in the app. `app/views/shared/_native_navbar.html.erb` keeps a hidden `button_to` that the native sign-out clicks, since the web navbar is not rendered. `app/views/chats/index.html.erb` is the reference page for the richer signals: a floating action button and a native menu per row.
+The application layout hides the web navbar and the credit footer in the app. The entry layout hides its top row and the footer, and its `native-inset` body keeps the brand strip below the status bar. Both render `app/views/layouts/_native_signals.html.erb`. `app/views/shared/_native_navbar.html.erb` keeps a hidden `button_to` that the native sign-out clicks, since the web navbar is not rendered. `app/views/chats/index.html.erb` is the reference page for the richer signals: a floating action button and a native menu per row.
 
 The flash partial skips notices in the app, because the layout turns them into a native toast. Alerts stay web banners on both, since they explain the page they appear on. Form pages start with `native_form_tag`, so the app skips them on the way back after a submission.
 
@@ -28,7 +28,7 @@ The session cookie is permanent (see auth.md), which keeps a person signed in ac
 
 ## Push notifications
 
-Push goes through `action_push_native`. The layout renders `native_push_tag` for signed-in people; the app posts its token to `/native/push/devices`, which the gem resolves to `Current.user` through `config/initializers/charco_mobile.rb` and stores on the person's `push_devices`.
+Push goes through `action_push_native`. The signals partial renders `native_push_tag` for signed-in people; the app posts its token to `/native/push/devices`, which the gem resolves to `Current.user` through `config/initializers/charco_mobile.rb` and stores on the person's `push_devices`.
 
 A push token belongs to the phone, not to the person. The gem moves a token to whoever signs in on that phone, and when the identity signal disappears on sign-out the app deletes it with `DELETE /native/push/devices/:token`. So a notification for one account never lands on a phone someone else now holds. The platform is `apple` or `google`, and any other gets `422`. The tokens go with the account and into the data export (see data-export.md).
 
@@ -46,4 +46,4 @@ Guard a step on that secret through an `env` value or an earlier step's output: 
 
 Preview on a device with `bin/rails server` in one terminal and `bundle exec charco_mobile preview` in another: it tunnels the local server through Cloudflare and prints a QR code. A middleware keeps the session cookie working on the tunnel's public suffix domain.
 
-Nothing runs in the browser, so an app that never ships to the stores loses nothing by keeping this in place. To remove it, drop the gem from the `Gemfile`, delete `config/charco_mobile.yml`, `test/integration/mobile_test.rb`, this page and its index line, and remove the `charco_mobile` namespace from both locale files and `config/i18n-tasks.yml`, the check step from `config/ci.rb`, the gem token from the workflows, `.github/dependabot.yml`, the `Dockerfile` and `config/deploy.yml` once no other private gem needs it, and the `native_*` lines from the layout, the flash partial and the form pages. `bin/i18n-tasks health` and `test/docs/documentation_test.rb` fail on anything left behind.
+Nothing runs in the browser, so an app that never ships to the stores loses nothing by keeping this in place. To remove it, drop the gem from the `Gemfile`, delete `config/charco_mobile.yml`, `test/integration/mobile_test.rb`, this page and its index line, and remove the `charco_mobile` namespace from both locale files and `config/i18n-tasks.yml`, the check step from `config/ci.rb`, the gem token from the workflows, `.github/dependabot.yml`, the `Dockerfile` and `config/deploy.yml` once no other private gem needs it, and the signals partial and the `native_*` lines from the layouts, the flash partial and the form pages. `bin/i18n-tasks health` and `test/docs/documentation_test.rb` fail on anything left behind.

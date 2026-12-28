@@ -10,7 +10,7 @@ Neither is cached, deliberately. If a blog grows large enough for that to matter
 
 ## Share cards and page titles
 
-`app/views/layouts/application.html.erb` passes `MetaTagsHelper#default_meta_tags` to `display_meta_tags`. The gem merges those defaults under what the page sets with `set_meta_tags`, so a value the page sets always wins. A layout an app has changed keeps its own call and passes the helper to it.
+`app/views/layouts/_head.html.erb`, the head the application and entry layouts share, passes `MetaTagsHelper#default_meta_tags` to `display_meta_tags`. The gem merges those defaults under what the page sets with `set_meta_tags`, so a value the page sets always wins. A layout an app has changed keeps its own call and passes the helper to it.
 
 The card has `og:title` (the whole page title), `og:description`, `og:url`, `og:site_name` (`app_name`), `og:locale` (the `og_locale` key, language and territory), `og:image` with its `og:image:alt`, and `twitter:card`. A page with no description of its own takes `app_tagline`.
 

@@ -1,0 +1,6 @@
+<%= native_identity_tag Current.user&.id %>
+<%= native_tabs_tag if authenticated? %>
+<%= native_badge_tag unread_notifications_count if authenticated? %>
+<%= native_push_tag if authenticated? %>
+<%= native_toast_tag flash[:notice] if native_app? %>
+<%= render "shared/native_navbar" if native_app? %>
