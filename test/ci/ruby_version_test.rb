@@ -9,10 +9,11 @@ class RubyVersionTest < ActiveSupport::TestCase
   end
 
   test "CI runs on the Ruby in .ruby-version" do
-    container = YAML.safe_load(Rails.root.join(".github/workflows/ci.yml").read).dig("jobs", "ci", "container", "image")
+    container = YAML.safe_load(Rails.root.join(".github/workflows/ci.yml").read).dig("jobs", "part", "container")
 
-    assert_equal "ghcr.io/lead-intelligence/rails-ci:#{RUBY}", container,
+    assert_equal "ghcr.io/lead-intelligence/rails-ci:#{RUBY}", container["image"],
       "CI would pass on another Ruby than the one development and production run; " \
       ".github/workflows/ci-image.yml tags the image with the Ruby in .ruby-version"
+    assert_match(/-#{Regexp.escape(RUBY)}:/, container["volumes"].sole, "gems built for another Ruby do not load")
   end
 end

@@ -15,7 +15,7 @@ class PrivateGemTest < ActiveSupport::TestCase
   end
 
   test "CI hands Bundler the token" do
-    assert_equal FROM_SECRET, workflow("ci").dig("jobs", "ci", "env", CREDENTIAL),
+    assert_equal FROM_SECRET, workflow("ci").dig("jobs", "part", "env", CREDENTIAL),
       "bin/ci installs the gems again in its rename smoke, so the whole job needs it"
   end
 
