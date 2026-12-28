@@ -2,9 +2,10 @@ require "test_helper"
 
 class ShareCardTest < ActionDispatch::IntegrationTest
   include SessionTestHelper
+  include PublicFolderHelper
 
   test "the home is titled by the business and what it does, with a card of the app's icon" do
-    get root_url(utm_source: "whatsapp")
+    with_public_folder { get root_url(utm_source: "whatsapp") }
 
     assert_select "link[rel='canonical'][href='http://www.example.com/']"
     assert_select "meta[property='og:url'][content='http://www.example.com/']"
@@ -34,17 +35,10 @@ class ShareCardTest < ActionDispatch::IntegrationTest
   end
 
   test "the app's share image replaces its icon, with the large card" do
-    public_folder = Rails.application.paths["public"].to_a
-    Dir.mktmpdir do |dir|
-      FileUtils.touch(File.join(dir, "og-image.png"))
-      Rails.application.paths["public"] = dir
-      get root_url
-    end
+    with_public_folder(MetaTagsHelper::SHARE_IMAGE) { get root_url }
 
     assert_select "meta[property='og:image'][content='http://www.example.com/og-image.png']"
     assert_select "meta[name='twitter:card'][content='summary_large_image']"
-  ensure
-    Rails.application.paths["public"] = public_folder
   end
 
   test "a page behind sign-in says noindex and has no canonical URL" do
