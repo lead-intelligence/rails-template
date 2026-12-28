@@ -1,0 +1,39 @@
+#!/usr/bin/env ruby
+ENV["RAILS_ENV"] ||= "development"
+require_relative "../config/environment"
+require "capybara/cuprite"
+require "vips"
+
+ReActionView.config.debug_mode = false if defined?(ReActionView)
+Rails.application.load_tasks
+Rake::Task["tailwindcss:build"].invoke("silent")
+
+width, height = MetaTagsHelper::SHARE_IMAGE_SIZE
+max_bytes = MetaTagsHelper::SHARE_IMAGE_MAX_BYTES
+output = Pathname.new(ARGV.first || Rails.public_path.join(MetaTagsHelper::SHARE_IMAGE)).expand_path
+
+Capybara.server = :puma, { Silent: true }
+Capybara.register_driver(:share_image) do |app|
+  Capybara::Cuprite::Driver.new(app, window_size: [ width, height ], browser_options: { "no-sandbox": nil, "disable-dev-shm-usage": nil })
+end
+session = Capybara::Session.new(:share_image, Rails.application)
+
+begin
+  page = session.driver.current_page
+  page.headers.set("Accept-Language" => I18n.default_locale.to_s)
+  page.command("Emulation.setEmulatedMedia", features: [ { name: "prefers-color-scheme", value: "light" }, { name: "prefers-reduced-motion", value: "reduce" } ])
+  session.visit("/")
+  abort "The home answered #{session.status_code}: run bin/rails db:prepare, open the home with bin/dev, fix it, then run bin/share-image again." unless session.status_code == 200
+
+  page.network.wait_idle
+  session.evaluate_async_script("document.fonts.ready.then(arguments[0])")
+  shot = Vips::Image.new_from_buffer(page.screenshot(encoding: :binary, format: "png"), "")
+  png = [ {}, *100.step(10, -10).map { |quality| { palette: true, Q: quality } } ]
+    .lazy.map { |options| shot.pngsave_buffer(compression: 9, **options) }.find { |data| data.bytesize <= max_bytes }
+  abort "The top of the home does not fit a #{max_bytes / 1.kilobyte} KB photo: give it fewer or simpler photos." unless png
+
+  output.binwrite(png)
+  puts "Saved #{output} (#{shot.width}×#{shot.height}, #{png.bytesize / 1.kilobyte} KB)."
+ensure
+  session.quit
+end

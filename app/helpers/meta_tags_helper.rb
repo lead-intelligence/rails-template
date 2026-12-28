@@ -1,5 +1,7 @@
 module MetaTagsHelper
   SHARE_IMAGE = "og-image.png"
+  SHARE_IMAGE_SIZE = [ 1200, 630 ].freeze
+  SHARE_IMAGE_MAX_BYTES = 300.kilobytes
 
   def default_meta_tags
     image = Rails.public_path.join(SHARE_IMAGE).file? ? SHARE_IMAGE : "icon.png"

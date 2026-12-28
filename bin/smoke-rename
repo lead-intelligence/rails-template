@@ -82,7 +82,7 @@ echo "→ Booting renamed app (zeitwerk:check)"
 echo "✓ Renamed app boots"
 
 echo "→ Running the renamed app's own suite"
-run_quietly "The renamed app's suite" "$tmp" bin/rails db:test:prepare test
+run_quietly "The renamed app's suite" "$tmp" env TEMPLATE_SMOKE=1 bin/rails db:test:prepare test
 echo "✓ Renamed app's tests pass"
 
 if ! wait "$prepare_pid"; then

@@ -75,6 +75,7 @@ The reason behind each rule is in `conventions.md`.
 - Before changing `/blog` or the RailsPress admin gate. → `blog.md`
 - Before changing how JavaScript errors are reported. → `browser-errors.md`
 - Before setting a page's title, description or share photo. → `sitemap-robots.md`
+- Each time the home changes: run `bin/share-image`; `bin/ci` checks the app's identity and home weight. → `sitemap-robots.md`
 - Before a first deploy or a change to Kamal. → `deploy.md`
 - Before a first deploy: the backup accessory needs its secrets to boot. → `backups.md`
 - Before adding a script, a font source or an engine page. → `security-headers.md`
