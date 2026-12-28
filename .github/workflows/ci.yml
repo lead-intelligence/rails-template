@@ -25,7 +25,14 @@ permissions:
   checks: read
 
 jobs:
-  ci:
+  # bin/ci in three parts at once, each on a machine of its own (config/ci.rb):
+  # the tests in a browser take most of the time, so two machines share them.
+  part:
+    name: ${{ matrix.part }}
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [ checks, browser 1, browser 2 ]
     # A private app runs on our own VMs (Peronix's bin/peronix-ci-runner): no
     # GitHub minutes. ci-linux is any native one, ARM or x86: the CI image
     # holds both architectures, and the lockfile both platforms. A public
@@ -40,6 +47,9 @@ jobs:
     # its app changed. test/ci/ruby_version_test.rb keeps the Ruby as .ruby-version.
     container:
       image: ghcr.io/lead-intelligence/rails-ci:4.0.10
+      # The gems stay on the machine, a volume per app and Ruby that starts as
+      # the image's: a run builds only those its lockfile changed.
+      volumes: [ "gems-${{ github.event.repository.name }}-4.0.10:/usr/local/bundle" ]
       # The image is private. An app reads it with the organization's
       # read:packages token (GHCR_READ, also a Dependabot secret); the
       # template, the package's own repository, with its job token.
@@ -88,6 +98,7 @@ jobs:
         shell: bash
         env:
           RAILS_ENV: test
+          CI_PART: ${{ matrix.part }}
         run: |
           mkdir -p tmp
           bin/ci 2>&1 | tee tmp/ci.log
@@ -97,6 +108,15 @@ jobs:
         uses: actions/upload-artifact@v7
         if: failure()
         with:
-          name: screenshots
+          name: screenshots ${{ matrix.part }}
           path: ${{ github.workspace }}/tmp/screenshots
           if-no-files-found: ignore
+
+  # The one check main asks for: every part passed.
+  ci:
+    needs: part
+    if: always()
+    runs-on: ${{ inputs.runner || (github.event.repository.private && 'ci-linux' || 'ubuntu-latest') }}
+    timeout-minutes: 5
+    steps:
+      - run: test "${{ needs.part.result }}" = success

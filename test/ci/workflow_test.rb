@@ -50,6 +50,19 @@ class CiWorkflowTest < ActiveSupport::TestCase
     assert_equal "bash", gate["shell"]
   end
 
+  test "each part of the gate runs on its own, and main asks for all of them" do
+    parts = job.dig("strategy", "matrix", "part")
+    gate = Rails.root.join("config/ci.rb").read
+
+    assert_equal [ "checks", "browser 1", "browser 2" ], parts
+    assert_equal false, job.dig("strategy", "fail-fast"), "a part that fails would hide what fails in the others"
+    assert_equal "${{ matrix.part }}", steps.find { |step| step["name"] == "Run quality gate" }.dig("env", "CI_PART")
+    assert_includes gate, "browser ([12])", "a part config/ci.rb does not know would run everything"
+    assert_equal({ "needs" => "part", "if" => "always()" }, workflow.dig("jobs", "ci").slice("needs", "if"),
+      "GitHub takes a skipped check for a green one, so the last job always runs")
+    assert_equal 'test "${{ needs.part.result }}" = success', workflow.dig("jobs", "ci", "steps").sole["run"]
+  end
+
   private
 
   def workflow
@@ -61,7 +74,7 @@ class CiWorkflowTest < ActiveSupport::TestCase
   end
 
   def job
-    workflow.dig("jobs", "ci")
+    workflow.dig("jobs", "part")
   end
 
   def steps

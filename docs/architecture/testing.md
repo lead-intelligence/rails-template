@@ -1,6 +1,6 @@
 # Testing
 
-`bin/rails test` runs the unit and integration suites and measures coverage; `bin/rails test:system` runs the browser suite apart. `config/ci.rb` lists every step `bin/ci` runs.
+`bin/rails test` runs the unit and integration suites and measures coverage; `bin/rails test:system` runs the browser suite apart. `config/ci.rb` lists every step `bin/ci` runs. GitHub runs them in three parts at once, each on a machine of its own: `CI_PART` is `checks`, everything but the browser suite, or `browser 1` and `browser 2`, half of its files each.
 
 ## Network
 
