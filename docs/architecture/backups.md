@@ -6,7 +6,7 @@ kamal-backup is wired as a Kamal accessory: encrypted, deduplicated, scheduled r
 
 The cache and cable databases are not backed up: they hold only disposable data, and `bin/rails db:prepare` in the entrypoint recreates them after a restore. The `/rails/storage` entry excludes every `*.sqlite3` file with its `-wal` and `-shm` sidecars, because a raw copy of a live database is not a consistent backup and kamal-backup only excludes the databases it lists. It also excludes `storage/logs`, which holds up to half a gigabyte of logs. `test/ci/backup_configuration_test.rb` checks both lists.
 
-The accessory block in `config/deploy.yml` is **active by default**, not a commented example like the database accessories. It mounts the app's storage volume plus a state volume for the backup tool, mounts the configuration file, and pulls `RESTIC_PASSWORD`, `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` from `.kamal/secrets`, where they ship commented out.
+The accessory block in `config/deploy.yml` is active by default, not a commented example like the database accessories. It mounts the app's storage volume plus a state volume for the backup tool, mounts the configuration file, and pulls `RESTIC_PASSWORD`, `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` from `.kamal/secrets`, where they ship commented out.
 
 Being active, it fails to boot until the repository is set and those secrets are uncommented. That is intentional and matches the deny-by-default stance elsewhere: decide about backups before there is real data, not after.
 

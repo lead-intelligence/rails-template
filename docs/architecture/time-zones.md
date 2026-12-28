@@ -8,7 +8,7 @@ The `time-zone` Stimulus controller sits on the `body` of the application layout
 
 `User#time_zone` stores the zone, because a job has no request and no cookie. `User#remember_time_zone` writes it with `update_column` only when the cookie differs from it, so a page load does not write to the database. `User#zone` returns the stored zone or the app default.
 
-`ChatResponseJob` renders and broadcasts the assistant's reply, so it wraps the response in `Time.use_zone(chat.user.zone)`. Without it the reply's time comes out in UTC while the person's own message, rendered in the request, shows the local time. Any new job that renders a time for a person must do the same.
+`ChatResponseJob` renders and broadcasts the assistant's reply, so it wraps the response in `Time.use_zone(chat.user.zone)`. Without it the reply's time comes out in UTC while the person's own message, rendered in the request, shows the local time. Wrap any new job that renders a time for a person the same way.
 
 The daily message quota follows the person's day. `User#messages_sent_today` compares the stored day with `Date.current`, and the count happens in the request, inside the person's zone, so the quota starts again at local midnight and not at UTC midnight.
 
