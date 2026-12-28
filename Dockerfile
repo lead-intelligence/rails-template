@@ -40,8 +40,13 @@ COPY vendor/* ./vendor/
 COPY Gemfile Gemfile.lock ./
 
 # charco_mobile is a private gem: Bundler reads its token as a build secret.
-RUN --mount=type=secret,id=BUNDLE_GITHUB__COM,env=BUNDLE_GITHUB__COM bundle install && \
-    rm -rf ~/.bundle/ "${BUNDLE_PATH}"/ruby/*/cache "${BUNDLE_PATH}"/ruby/*/bundler/gems/*/.git && \
+# The gems Bundler downloads and compiles stay on the build machine, out of the
+# image, so a build installs only what Gemfile.lock changed. Its copies of git
+# repositories go: they keep the token in their address.
+RUN --mount=type=secret,id=BUNDLE_GITHUB__COM,env=BUNDLE_GITHUB__COM \
+    --mount=type=cache,id=charco_template-gems-$RUBY_VERSION,target=/root/.bundle/cache \
+    BUNDLE_GLOBAL_GEM_CACHE=true bundle install && \
+    rm -rf ~/.bundle/cache/git "${BUNDLE_PATH}"/ruby/*/cache "${BUNDLE_PATH}"/ruby/*/bundler/gems/*/.git && \
     bundle exec bootsnap precompile --gemfile
 
 # Copy application code

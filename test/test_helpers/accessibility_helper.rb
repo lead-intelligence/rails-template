@@ -55,21 +55,25 @@ module AccessibilityHelper
     emulate_color_scheme(nil)
   end
 
-  # A page must fit a phone: at 390px wide, nothing scrolls sideways.
+  # A page must fit a phone: at 390px wide, nothing scrolls sideways. The
+  # browser emulates the width: to resize its window twice took 15 times longer.
   def assert_fits_phone
-    window = page.current_window
-    size = window.size
-    window.resize_to(PHONE_WIDTH, size.last)
+    width, height = page.current_window.size
+    emulate_viewport(PHONE_WIDTH, height)
     wide = page.evaluate_async_script(WIDE_SCRIPT)
     assert_empty wide, "#{page.current_path} scrolls sideways on a #{PHONE_WIDTH}px phone. It sticks out:\n#{wide.join("\n")}"
   ensure
-    window&.resize_to(*size) if size
+    emulate_viewport(width, height) if width
   end
 
   private
 
   def audit_page
     page.evaluate_async_script(AXE_SCRIPT, "runOnly" => { "type" => "tag", "values" => AXE_TAGS })
+  end
+
+  def emulate_viewport(width, height)
+    page.driver.browser.page.set_viewport(width: width, height: height)
   end
 
   def emulate_color_scheme(scheme)
