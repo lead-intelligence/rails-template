@@ -57,7 +57,7 @@ The reason behind each rule is in `conventions.md`.
 - Before opening a production console or making new credentials. → `console-auditing.md`
 - Before adding or gating a developer panel: an unconfigured gate answers `401`. → `superadmin-panels.md`
 - Before changing colours, the theme or page layout: the accessibility gate decides the palette. → `design.md`
-- Before changing the name, logo, icons, font or credit footer. → `brand.md`
+- Before changing the name, logo, icons, font, credit footer or a lead's look. → `brand.md`
 - Before changing `/docs` or how its pages render. → `docs-site.md`
 - Before adding a job, a recurring task or a process: a second supervisor runs every job twice. → `background-jobs.md`
 - Before tracking an event or touching Ahoy's wiring, which breaks without an error. → `analytics.md`

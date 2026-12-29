@@ -1,5 +1,7 @@
 # Email
 
+An app booted with `ATELIER_LOOK` sends no mail at all (see brand.md).
+
 Production ships an active, provider-agnostic SMTP scaffold in `config/environments/production.rb`: `delivery_method = :smtp`, with `smtp_settings` reading the username and password from `Rails.application.credentials` under `smtp` first and falling back to `SMTP_USER_NAME`/`SMTP_PASSWORD`, the server from `SMTP_ADDRESS`, the port from `SMTP_PORT` defaulting to 587, plain authentication and STARTTLS. The wiring is done; each app fills in only the secrets, which `.env.example` documents. Credentials are the preferred home for the username and password, ENV the fallback. It works with any provider — SendGrid, Postmark, Mailgun, SES, Resend — because nothing provider-specific is baked in.
 
 Every mail is sent from `ApplicationMailer`'s default sender, with the app's `app_name` locale key as its display name, so the inbox shows the app's name rather than a bare address. Change the address there before the first deploy.
