@@ -17,4 +17,7 @@
 <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
 <%= stylesheet_link_tag "lexxy", "data-turbo-track": "reload" %>
 <%= stylesheet_link_tag :charco_mobile, "data-turbo-track": "reload" %>
+<% if (theme = Look.current&.theme) %>
+  <%= tag.style theme %>
+<% end %>
 <%= javascript_importmap_tags %>

@@ -34,6 +34,7 @@ Rails.application.routes.draw do
   resource :profile, only: %i[edit update]
   resource :social_links, only: %i[ edit update ]
   resource :locale, only: :update
+  get "look/:file", to: "looks#show", as: :look_file, format: false, constraints: { file: %r{[^/]+} }
   resources :passwords, param: :token
   resources :email_confirmations, only: [ :new, :create, :show ], param: :token
   resources :email_changes, only: [ :show ], param: :token
