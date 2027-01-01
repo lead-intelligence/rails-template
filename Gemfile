@@ -54,7 +54,7 @@ group :development, :test do
   gem "bundler-audit", require: false
 
   # Finds missing/unused translations and keeps locale files in sync [https://github.com/glebm/i18n-tasks]
-  gem "i18n-tasks", "~> 1.2", require: false
+  gem "i18n-tasks", "~> 1.3", require: false
 
   # Static analysis for security vulnerabilities [https://brakemanscanner.org/]
   gem "brakeman", require: false
@@ -92,7 +92,7 @@ gem "webmock", "~> 6.0", group: :test
 
 gem "schematist", "~> 1.1"
 
-gem "lexxy", "~> 1.0.3"
+gem "lexxy", "~> 1.0.6"
 
 gem "neighbor", "~> 1.2"
 
@@ -122,13 +122,13 @@ gem "onlylogs", "~> 0.15"
 
 gem "pundit", "~> 2.5"
 
-gem "madmin", "~> 3.4"
+gem "madmin", "~> 3.6"
 
 gem "mission_control-jobs", "~> 1.3"
 
 gem "railspress-engine", "~> 1.4"
 
-gem "rubyzip", "~> 3.7"
+gem "rubyzip", "~> 3.10"
 
 # Markdown rendering for the /docs site (already in the bundle through railspress-engine)
 gem "redcarpet", "~> 3.6"
@@ -138,10 +138,10 @@ gem "ahoy_matey", "~> 5.4"
 
 gem "action_push_native", "~> 0.3"
 
-gem "reactionview", "~> 0.6.2"
+gem "reactionview", "~> 0.6.3"
 
 # HTML-aware ERB parser and engine; `bin/herb analyze` checks every template in bin/ci [https://herb-tools.dev]
 gem "herb", "~> 0.11"
 
 # Pagination for the unbounded lists, with its own es and en locales [https://ddnexus.github.io/pagy]
-gem "pagy", "~> 43.8"
+gem "pagy", "~> 43.9"
