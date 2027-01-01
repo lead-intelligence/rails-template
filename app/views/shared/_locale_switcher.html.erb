@@ -5,7 +5,7 @@
       <span class="sr-only"><%= t("shared.locale_switcher.label") %>:</span>
       <span class="text-xs font-semibold uppercase"><%= I18n.locale %></span>
     </summary>
-    <ul class="menu dropdown-content z-40 mt-2 w-40 rounded-box border border-base-300 bg-base-100 p-1.5 shadow-lg">
+    <ul class="menu dropdown-content z-40 mt-2 w-40 rounded-box border border-base-300 bg-base-100 p-1.5 text-base-content shadow-lg">
       <% I18n.available_locales.each do |locale| %>
         <li>
           <%= button_to t("locale_name", locale: locale), locale_path(locale: locale), method: :patch, form_class: "contents",

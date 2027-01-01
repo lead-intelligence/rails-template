@@ -109,6 +109,7 @@ end
 
 class MobileNavbarTest < ActionDispatch::IntegrationTest
   include SessionTestHelper
+  include OwnerTestHelper
 
   NATIVE = MobileTest::NATIVE
 
@@ -120,7 +121,7 @@ class MobileNavbarTest < ActionDispatch::IntegrationTest
 
   test "a signed-out page titles the bar and offers sign in" do
     get root_url, headers: NATIVE
-    assert_select "[data-native-navbar='#{I18n.t("pages.home.meta_title")}']"
+    assert_select "[data-native-navbar='#{I18n.t("app_name")}']"
     assert_select "[data-native-button][data-native-title='#{I18n.t("shared.navbar.sign_in")}'][data-native-href='#{new_session_path}']"
     assert_select "[data-native-menu-item]", false
   end
@@ -134,6 +135,15 @@ class MobileNavbarTest < ActionDispatch::IntegrationTest
       assert_select "[data-native-menu-item][data-native-click='#native-sign-out'][data-native-destructive='true']"
     end
     assert_select "form.native-hidden button#native-sign-out.native-hidden"
+  end
+
+  test "the owner's menu opens the social media screen" do
+    as_owner do
+      sign_in_as users(:one)
+      get chats_url, headers: NATIVE
+
+      assert_select "[data-native-menu-item][data-native-href='#{edit_social_links_path}']", 1
+    end
   end
 end
 

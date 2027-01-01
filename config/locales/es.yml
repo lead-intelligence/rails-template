@@ -17,8 +17,24 @@ es:
     attributes:
       chat:
         model: Modelo
+      social_links:
+        facebook: Facebook
+        google_maps: Google Maps
+        instagram: Instagram
+        linkedin: LinkedIn
+        pinterest: Pinterest
+        telegram: Telegram
+        threads: Threads
+        tiktok: TikTok
+        whatsapp: WhatsApp
+        x: X
+        youtube: YouTube
       user:
+        email_address: Correo electrónico
+        name: Nombre
+        password: Contraseña
         password_challenge: Contraseña actual
+        password_confirmation: Confirmación de la contraseña
         unconfirmed_email: Nuevo correo electrónico
     errors:
       models:
@@ -26,6 +42,16 @@ es:
           attributes:
             model:
               unknown: no está disponible. Elige otro.
+        social_links:
+          attributes:
+            google_maps:
+              invalid: Ese link no es de Google Maps. Copia el link de tu negocio
+                en Google Maps y pégalo aquí.
+            whatsapp:
+              invalid: Ese no es un número ni un link de WhatsApp. Escribe el número
+                con el código del país.
+          invalid: Ese link no es de %{attribute}. Pega el link de tu perfil o escribe
+            tu usuario, como @minegocio.
   admin:
     feedbacks:
       index:
@@ -40,6 +66,7 @@ es:
       resolve:
         notice: Ticket resuelto.
   app_name: Charco Template
+  app_tagline: Sitio oficial
   authorization:
     not_authorized: No estás autorizado para realizar esta acción.
   blog:
@@ -188,7 +215,8 @@ es:
       notice: Te enviamos un correo de confirmación. Revisa tu bandeja para activar
         tu cuenta.
     new:
-      email_placeholder: Ingresa tu correo electrónico
+      email_placeholder: nombre@ejemplo.com
+      lead: Escribe tu correo y te enviamos de nuevo el enlace para confirmarlo.
       submit: Reenviar correo de confirmación
       title: Reenviar confirmación
     rate_limit: Inténtalo de nuevo más tarde.
@@ -221,6 +249,8 @@ es:
       title: Comentarios
     rate_limit: Inténtalo de nuevo más tarde.
   layouts:
+    auth:
+      back: Volver a la portada
     docs:
       brand: Documentación
       close: Cerrar
@@ -295,10 +325,10 @@ es:
       empty: Estás al día.
       mark_all_read: Marcar todo como leído
       title: Notificaciones
+  og_locale: es_ES
   pages:
     home:
       meta_description: El sitio de %{app_name}
-      meta_title: Inicio
       sign_in: Ya tengo cuenta
       soon: Estamos preparando este sitio.
   passwords:
@@ -306,13 +336,15 @@ es:
       notice: Enviamos las instrucciones para restablecer la contraseña (si existe
         un usuario con ese correo electrónico).
     edit:
-      password_confirmation_placeholder: Repite la nueva contraseña
-      password_placeholder: Ingresa la nueva contraseña
+      lead: Elige la nueva contraseña de tu cuenta.
+      password_confirmation_label: Repite la nueva contraseña
+      password_label: Nueva contraseña
       save: Guardar
       title: Actualiza tu contraseña
     invalid_token: El enlace para restablecer la contraseña no es válido o ha expirado.
     new:
-      email_placeholder: Ingresa tu correo electrónico
+      email_placeholder: nombre@ejemplo.com
+      lead: Escribe tu correo y te enviamos un enlace para elegir una contraseña nueva.
       submit: Enviar instrucciones por correo
       title: "¿Olvidaste tu contraseña?"
     rate_limit: Inténtalo de nuevo más tarde.
@@ -362,7 +394,12 @@ es:
       notice: Cerramos tu cuenta. Todos sus datos se borran de forma permanente en
         los próximos minutos.
     new:
+      email_placeholder: nombre@ejemplo.com
+      have_account: "¿Ya tienes cuenta?"
+      lead: Regístrate con tu correo para empezar.
       meta_title: Registrarse
+      password_confirmation_label: Repite la contraseña
+      sign_in: Inicia sesión
       sign_up: Registrarse
       title: Crea tu cuenta
     rate_limit: Inténtalo de nuevo más tarde.
@@ -371,10 +408,12 @@ es:
       alert: Prueba con otro correo electrónico o contraseña.
       unconfirmed: Confirma tu correo electrónico antes de iniciar sesión.
     new:
-      email_placeholder: Ingresa tu correo electrónico
+      email_placeholder: nombre@ejemplo.com
       forgot_password: "¿Olvidaste tu contraseña?"
-      password_placeholder: Ingresa tu contraseña
+      lead: Entra con tu correo y tu contraseña.
+      no_account: "¿No tienes cuenta?"
       sign_in: Iniciar sesión
+      sign_up: Crea tu cuenta
       title: Iniciar sesión
     rate_limit: Inténtalo de nuevo más tarde.
   shared:
@@ -382,6 +421,11 @@ es:
       cancel: Cancelar
       close: cerrar
       confirm: Confirmar
+    credits:
+      atelier: Atelier
+      author: Bruno Costanzo
+      copyright: "© %{year} %{app}"
+      line_html: Desarrollado en %{atelier}, un software de %{author}
     flash:
       dismiss: Cerrar
     locale_switcher:
@@ -396,6 +440,7 @@ es:
       sign_in: Iniciar sesión
       sign_out: Cerrar sesión
       sign_up: Registrarse
+      social_links: Redes sociales
     notification_bell:
       aria_label: Notificaciones
       aria_label_unread: Notificaciones, %{count} sin leer
@@ -403,11 +448,27 @@ es:
       mark_all_read: Marcar todas como leídas
       see_all: Ver todas
       title: Notificaciones
+    social_links:
+      heading: Encuéntranos
+      label: Redes sociales de %{business}
+      link: "%{network} de %{business}"
     theme_switcher:
       dark: Oscuro
       label: Tema
       light: Claro
       system: Sistema
+  social_links:
+    edit:
+      intro: Las redes que cargues se ven con su ícono en tu página de inicio y al
+        pie de las páginas públicas. Deja un campo vacío para quitar esa red.
+      placeholder:
+        google_maps: Link de tu negocio en Google Maps
+        username: "@minegocio o el link de tu perfil"
+        whatsapp: Número con el código del país
+      save: Guardar redes sociales
+      title: Redes sociales
+    update:
+      notice: Redes sociales guardadas.
   support_chat_photos:
     create:
       too_many: Puedes adjuntar hasta %{count} fotos a una conversación.

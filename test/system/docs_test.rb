@@ -6,7 +6,7 @@ class DocsTest < ApplicationSystemTestCase
     @original_password = ENV["SUPERADMIN_PASSWORD"]
     ENV["SUPERADMIN_USER"] = "superadmin"
     ENV["SUPERADMIN_PASSWORD"] = "secret"
-    page.driver.basic_authorize("superadmin", "secret")
+    page.driver.current_page.network.authorize(user: "superadmin", password: "secret")
   end
 
   teardown do
@@ -53,11 +53,11 @@ class DocsTest < ApplicationSystemTestCase
     click_button t("layouts.docs.search")
     fill_in "docs-search-input", with: "tombstoned"
 
-    assert_selector "dialog[open] a", text: "AI chat"
+    assert_selector "dialog[open] a", text: "Chat streaming"
 
     find("#docs-search-input").send_keys(:enter)
 
-    assert_selector "article.docs h1", text: "AI chat"
+    assert_selector "article.docs h1", text: "Chat streaming"
   end
 
   test "a page shows its sidebar, its table of contents and links to the pages it names" do

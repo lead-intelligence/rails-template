@@ -17,8 +17,24 @@ en:
     attributes:
       chat:
         model: Model
+      social_links:
+        facebook: Facebook
+        google_maps: Google Maps
+        instagram: Instagram
+        linkedin: LinkedIn
+        pinterest: Pinterest
+        telegram: Telegram
+        threads: Threads
+        tiktok: TikTok
+        whatsapp: WhatsApp
+        x: X
+        youtube: YouTube
       user:
+        email_address: Email address
+        name: Name
+        password: Password
         password_challenge: Current password
+        password_confirmation: Password confirmation
         unconfirmed_email: New email address
     errors:
       models:
@@ -26,6 +42,16 @@ en:
           attributes:
             model:
               unknown: is not available. Choose another one.
+        social_links:
+          attributes:
+            google_maps:
+              invalid: This link is not from Google Maps. Copy the link of your business
+                on Google Maps and paste it here.
+            whatsapp:
+              invalid: This is not a WhatsApp number or link. Type the number with
+                the country code.
+          invalid: This link is not from %{attribute}. Paste the link of your profile
+            or type your username, like @mybusiness.
   admin:
     feedbacks:
       index:
@@ -40,6 +66,7 @@ en:
       resolve:
         notice: Ticket resolved.
   app_name: Charco Template
+  app_tagline: Official site
   authorization:
     not_authorized: You are not authorized to perform this action.
   blog:
@@ -184,7 +211,8 @@ en:
     create:
       notice: Confirmation email sent. Check your inbox to activate your account.
     new:
-      email_placeholder: Enter your email address
+      email_placeholder: name@example.com
+      lead: Enter your email and we send you the confirmation link again.
       submit: Resend confirmation email
       title: Resend confirmation
     rate_limit: Try again later.
@@ -217,6 +245,8 @@ en:
       title: Feedback
     rate_limit: Try again later.
   layouts:
+    auth:
+      back: Back to home
     docs:
       brand: Documentation
       close: Close
@@ -291,23 +321,25 @@ en:
       empty: You're all caught up.
       mark_all_read: Mark all read
       title: Notifications
+  og_locale: en_US
   pages:
     home:
       meta_description: The site of %{app_name}
-      meta_title: Home
       sign_in: I have an account
       soon: We are getting this site ready.
   passwords:
     create:
       notice: Password reset instructions sent (if user with that email address exists).
     edit:
-      password_confirmation_placeholder: Repeat new password
-      password_placeholder: Enter new password
+      lead: Choose the new password of your account.
+      password_confirmation_label: Repeat the new password
+      password_label: New password
       save: Save
       title: Update your password
     invalid_token: Password reset link is invalid or has expired.
     new:
-      email_placeholder: Enter your email address
+      email_placeholder: name@example.com
+      lead: Enter your email and we send you a link to choose a new password.
       submit: Email reset instructions
       title: Forgot your password?
     rate_limit: Try again later.
@@ -356,7 +388,12 @@ en:
       error: Account not deleted — check the confirmation phrase and your password.
       notice: Your account is closed. All its data is permanently erased within minutes.
     new:
+      email_placeholder: name@example.com
+      have_account: Already have an account?
+      lead: Sign up with your email to get started.
       meta_title: Sign up
+      password_confirmation_label: Repeat the password
+      sign_in: Sign in
       sign_up: Sign up
       title: Create your account
     rate_limit: Try again later.
@@ -365,10 +402,12 @@ en:
       alert: Try another email address or password.
       unconfirmed: Please confirm your email address before signing in.
     new:
-      email_placeholder: Enter your email address
+      email_placeholder: name@example.com
       forgot_password: Forgot password?
-      password_placeholder: Enter your password
+      lead: Sign in with your email and your password.
+      no_account: Don't have an account?
       sign_in: Sign in
+      sign_up: Create your account
       title: Sign in
     rate_limit: Try again later.
   shared:
@@ -376,6 +415,11 @@ en:
       cancel: Cancel
       close: close
       confirm: Confirm
+    credits:
+      atelier: Atelier
+      author: Bruno Costanzo
+      copyright: "© %{year} %{app}"
+      line_html: Developed on %{atelier}, software by %{author}
     flash:
       dismiss: Dismiss
     locale_switcher:
@@ -390,6 +434,7 @@ en:
       sign_in: Sign in
       sign_out: Sign out
       sign_up: Sign up
+      social_links: Social media
     notification_bell:
       aria_label: Notifications
       aria_label_unread: Notifications, %{count} unread
@@ -397,11 +442,27 @@ en:
       mark_all_read: Mark all read
       see_all: See all
       title: Notifications
+    social_links:
+      heading: Find us
+      label: "%{business} on social media"
+      link: "%{business} on %{network}"
     theme_switcher:
       dark: Dark
       label: Theme
       light: Light
       system: System
+  social_links:
+    edit:
+      intro: The networks you add show with their icon on your home page and at the
+        foot of the public pages. Leave a field empty to remove that network.
+      placeholder:
+        google_maps: Link of your business on Google Maps
+        username: "@mybusiness or the link of your profile"
+        whatsapp: Number with the country code
+      save: Save social media
+      title: Social media
+    update:
+      notice: Social media saved.
   support_chat_photos:
     create:
       too_many: You can attach up to %{count} photos to a conversation.

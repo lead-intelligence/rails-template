@@ -1,0 +1,4 @@
+<% content_for :head do %>
+  <%= tag.script json_escape({ "@context": "https://schema.org", "@type": "Organization", name: t("app_name"), url: root_url,
+        sameAs: current_social_links.profile_urls.presence }.compact.to_json).html_safe, type: "application/ld+json" %>
+<% end %>

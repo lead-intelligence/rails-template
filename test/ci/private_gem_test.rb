@@ -15,7 +15,7 @@ class PrivateGemTest < ActiveSupport::TestCase
   end
 
   test "CI hands Bundler the token" do
-    assert_equal FROM_SECRET, workflow("ci").dig("jobs", "ci", "env", CREDENTIAL),
+    assert_equal FROM_SECRET, workflow("ci").dig("jobs", "part", "env", CREDENTIAL),
       "bin/ci installs the gems again in its rename smoke, so the whole job needs it"
   end
 
@@ -26,9 +26,11 @@ class PrivateGemTest < ActiveSupport::TestCase
   end
 
   test "the image build reads the token as a build secret, which never stays in the image" do
-    install = read("Dockerfile").lines.find { |line| line.include?("bundle install") }
+    install = read("Dockerfile")[/^RUN --mount.*?precompile/m]
 
     assert_includes install, "--mount=type=secret,id=#{CREDENTIAL},env=#{CREDENTIAL}"
+    assert_includes install, "rm -rf ~/.bundle/cache/git",
+      "Bundler's copies of git repositories keep the token in their address, and that cache outlives the build"
   end
 
   test "Dependabot reads the gem with the same token, since a public repository gets no organization grant" do

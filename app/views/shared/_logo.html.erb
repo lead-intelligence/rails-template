@@ -1,3 +1,7 @@
-<span class="grid size-8 place-items-center rounded-field bg-primary text-primary-content">
-  <%= lucide_icon "droplet", class: "size-4", "aria-hidden": true %>
-</span>
+<% if Look.current&.logo %>
+  <%= image_tag look_file_path(Look.current.logo), alt: "", class: "size-8 rounded-field object-contain" %>
+<% else %>
+  <span class="grid size-8 place-items-center rounded-field bg-primary text-primary-content">
+    <%= lucide_icon "droplet", class: "size-4", "aria-hidden": true %>
+  </span>
+<% end %>

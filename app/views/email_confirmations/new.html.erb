@@ -1,14 +1,10 @@
 <%= native_form_tag %>
-<div class="mx-auto md:w-2/3 w-full">
-  <h1 class="font-bold text-4xl"><%= t(".title") %></h1>
-
-  <%= form_with url: email_confirmations_path, class: "contents" do |form| %>
-    <div class="my-5">
-      <%= form.email_field :email_address, required: true, autofocus: true, autocomplete: "username", placeholder: t(".email_placeholder"), class: "input input-bordered mt-2 w-full" %>
-    </div>
-
-    <div class="inline">
-      <%= form.submit t(".submit"), class: "btn btn-primary" %>
-    </div>
-  <% end %>
-</div>
+<h1 class="text-2xl font-bold"><%= t(".title") %></h1>
+<p class="mt-1 text-base-content/80"><%= t(".lead") %></p>
+<%= form_with url: email_confirmations_path, class: "mt-6 flex flex-col gap-4" do |form| %>
+  <div class="flex flex-col gap-1.5">
+    <%= form.label :email_address, User.human_attribute_name(:email_address), class: "text-sm font-medium" %>
+    <%= form.email_field :email_address, required: true, autofocus: true, autocomplete: "username", placeholder: t(".email_placeholder"), class: "input w-full text-base" %>
+  </div>
+  <%= form.submit t(".submit"), class: "btn btn-primary mt-2 w-full" %>
+<% end %>

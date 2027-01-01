@@ -7,7 +7,7 @@ gem "rails-i18n", "~> 8.1"
 # Native iOS and Android apps driven from the views [https://github.com/lead-intelligence/charco_mobile]
 gem "charco_mobile", github: "lead-intelligence/charco_mobile", branch: "main", glob: "gem/*.gemspec"
 # Connects the app to Atelier, the platform that runs it [https://github.com/lead-intelligence/atelier-rails]
-gem "atelier-rails", github: "lead-intelligence/atelier-rails", tag: "v0.3.0"
+gem "atelier-rails", github: "lead-intelligence/atelier-rails", tag: "v0.4.0"
 # The modern asset pipeline for Rails [https://github.com/rails/propshaft]
 gem "propshaft"
 # Use sqlite3 as the database for Active Record

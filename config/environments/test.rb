@@ -18,8 +18,11 @@ Rails.application.configure do
   # Configure public file server for tests with cache-control for performance.
   config.public_file_server.headers = { "cache-control" => "public, max-age=3600" }
 
-  # Show full error reports.
-  config.consider_all_requests_local = true
+  # A missing page answers as in production, not with Rails' debug page, and
+  # log/test.log gets only warnings and errors: a seventh less time in the tests
+  # (2026-12-28). RAILS_LOG_LEVEL=debug writes each request and query.
+  config.consider_all_requests_local = false
+  config.log_level = ENV.fetch("RAILS_LOG_LEVEL", "warn")
   config.cache_store = :memory_store
 
   # Render exception templates for rescuable exceptions and raise for other exceptions.

@@ -76,7 +76,7 @@ The order to do things in, and the things nobody else can do for you.
    Cherry-pick rather than copy files: where both repos changed the same file — `config/routes.rb`, the locale files, `db/schema.rb` — git stops and asks instead of overwriting your work.
 3. Put `OPENAI_API_KEY` in `.env` if the app uses the AI chat, semantic search or support assistant — see [Configuration](#configuration).
 4. **Delete what this app will not use.** The template ships a blog, an AI chat, documents with semantic search and a support assistant. Whatever you remove, remove from the screen list in `docs/design-substrate.md` too.
-5. **Design system.** Connect *this app's* pruned repo to your design tool, paste `docs/design-substrate.md` unchanged, and fill in `docs/brand-brief-template.md`. What comes back is a DaisyUI theme block for `app/assets/tailwind/application.css`. Every system test audits contrast in both colour schemes, so the theme must pass WCAG AA — see [design](docs/architecture/design.md).
+5. **Design system.** Connect *this app's* pruned repo to your design tool, paste `docs/design-substrate.md` unchanged, and fill in `docs/brand-brief-template.md`. What comes back is a DaisyUI theme block for `app/assets/tailwind/application.css`. Every system test audits contrast in both colour schemes, so the theme must pass WCAG AA — see [design](docs/architecture/design.md). Then give the app its own `public/icon.png`, `app_tagline` and README, and run `bin/share-image` for its share photo: `bin/ci` fails until it has all four.
 6. **Decide what is worth measuring** and add the events — see [analytics](docs/architecture/analytics.md). The template ships the plumbing and zero events.
 
 **Before you deploy**
@@ -124,6 +124,7 @@ All behind the one superadmin login, except where noted.
 | `/errors` | Server and browser errors (Solid Errors) |
 | `/onlylogs` | Live production log |
 | `/admin/feedbacks` | Open tickets, with a Resolve button |
+| `/social_links/edit` | The social networks the public pages link to; the owner opens it from the account menu |
 | `/models` | The AI models RubyLLM knows |
 | `/railspress/admin` | Blog back-office |
 | `/docs` | This README, `CLAUDE.md` and `docs/architecture/` |
@@ -140,7 +141,7 @@ Run `bin/ci` before every commit. It is exactly what CI runs, configured in `con
 
 Tests never hit the network. Coverage must stay at 100% lines and branches; N+1 queries and accessibility violations fail the build. While running a subset, set `SKIP_COVERAGE=1`. See [testing](docs/architecture/testing.md).
 
-The smoke step tests the template's core promise: clone, rename, and get an app that boots and serves. It exports the tracked tree to a temp dir, runs `bin/rename smoke_app`, asserts no reference to the old name survives, runs `db:prepare` and `zeitwerk:check`, runs the copy's own test suite, then starts a real server and requests `/`, `/session/new`, `/registration/new`, `/blog`, `/sitemap.xml`, `/robots.txt` and `/health` (a healthy database; `jobs` is down there because no supervisor runs). Each check catches something the others miss: a leftover constant, a broken route or view, a test that renaming turned into nonsense.
+The smoke step tests the template's core promise: clone, rename, and get an app that boots and serves. It exports the tracked tree to a temp dir, runs `bin/rename smoke_app`, asserts no reference to the old name survives, runs `db:prepare` and `zeitwerk:check`, runs the copy's own test suite with `TEMPLATE_SMOKE=1` (the copy still has the template's icon and photo, so the identity check skips), then starts a real server and requests `/`, `/session/new`, `/registration/new`, `/blog`, `/sitemap.xml`, `/robots.txt` and `/health` (a healthy database; `jobs` is down there because no supervisor runs). Each check catches something the others miss: a leftover constant, a broken route or view, a test that renaming turned into nonsense.
 
 The smoke reuses the existing bundle, so it costs a few seconds; `db:prepare` runs in the background while the boot check and the suite run. It needs no master key — a local `config/master.key` is copied in as a safety belt, and CI passes without one. It exports tracked files only, so `git add` a new file first. Because the local Bundler override lives in the gitignored `.bundle/config`, the export resolves `charco_mobile` from git, at a revision your own tree never materializes; after bumping the gem, a `bundle install` in a throwaway export, or the smoke alone, fails. Set `SMOKE_PORT` if port 3987 is taken.
 
@@ -148,13 +149,13 @@ The smoke reuses the existing bundle, so it costs a few seconds; `db:prepare` ru
 
 One page each in `docs/architecture/`:
 
-- Accounts: [auth](docs/architecture/auth.md) (confirmation, sessions, deletion, 2FA path), [data export](docs/architecture/data-export.md), [email](docs/architecture/email.md)
-- AI: [chat](docs/architecture/ai-chat.md), [semantic search](docs/architecture/semantic-search.md), [support assistant](docs/architecture/support-chat.md)
+- Accounts: [auth](docs/architecture/auth.md) (confirmation, sessions, 2FA path), [account deletion](docs/architecture/account-deletion.md), [data export](docs/architecture/data-export.md), [email](docs/architecture/email.md)
+- AI: [chat](docs/architecture/ai-chat.md), [chat streaming](docs/architecture/ai-streaming.md), [RubyLLM](docs/architecture/ruby-llm.md), [semantic search](docs/architecture/semantic-search.md), [support assistant](docs/architecture/support-chat.md), [support tickets](docs/architecture/support-tickets.md)
 - Feedback: [user feedback](docs/architecture/user-feedback.md), [ticket lifecycle](docs/architecture/ticket-lifecycle.md)
 - Content: [blog](docs/architecture/blog.md), [rich text](docs/architecture/rich-text.md), [sitemap and robots](docs/architecture/sitemap-robots.md), [i18n](docs/architecture/i18n.md), [pagination](docs/architecture/pagination.md)
 - Capabilities shipped unused: [notifications](docs/architecture/notifications.md), [authorization](docs/architecture/authorization.md), [analytics](docs/architecture/analytics.md), [money](docs/architecture/money.md)
 - Operations: [superadmin panels](docs/architecture/superadmin-panels.md), [background jobs](docs/architecture/background-jobs.md), [health checks](docs/architecture/health-checks.md), [error tracking](docs/architecture/error-tracking.md), [business feed](docs/architecture/business-feed.md), [browser errors](docs/architecture/browser-errors.md), [log viewer](docs/architecture/log-viewer.md), [console auditing](docs/architecture/console-auditing.md)
-- Front end: [design and icons](docs/architecture/design.md), [templates](docs/architecture/templates.md), [security headers](docs/architecture/security-headers.md), [mobile](docs/architecture/mobile.md)
+- Front end: [design](docs/architecture/design.md), [brand and icons](docs/architecture/brand.md), [templates](docs/architecture/templates.md), [security headers](docs/architecture/security-headers.md), [mobile](docs/architecture/mobile.md)
 - Shipping: [atelier](docs/architecture/atelier.md) (owner account, test accounts, staging sign-in link), [deploy](docs/architecture/deploy.md), [backups](docs/architecture/backups.md), [testing](docs/architecture/testing.md), [conventions](docs/architecture/conventions.md)
 
 ## Deployment

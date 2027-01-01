@@ -1,0 +1,18 @@
+<% links = current_social_links.links %>
+<% if links.any? %>
+  <div class="flex flex-col items-center gap-2">
+    <% if local_assigns[:heading] %>
+      <h2 class="font-semibold"><%= t("shared.social_links.heading") %></h2>
+    <% end %>
+    <ul class="flex flex-wrap justify-center gap-1" aria-label="<%= t("shared.social_links.label", business: t("app_name")) %>">
+      <% links.each do |network, url| %>
+        <li>
+          <%= link_to url, target: "_blank", rel: "noopener", class: "btn btn-ghost btn-square btn-lg",
+                aria: { label: t("shared.social_links.link", network: SocialLinks.human_attribute_name(network), business: t("app_name")) } do %>
+            <%= social_icon network, class: "size-6" %>
+          <% end %>
+        </li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>
