@@ -9,6 +9,7 @@ class ChatResponseJob < ApplicationJob
     chat = support ? SupportAgent.find(chat_id) : Chat.find(chat_id)
 
     Time.use_zone(chat.user.zone) do
+      chat.use_an_offered_model
       chat.complete do |chunk|
         stream(chat.messages.last, chunk.content) unless chunk.content.to_s.empty?
       end

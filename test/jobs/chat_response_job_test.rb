@@ -14,6 +14,17 @@ class ChatResponseJobTest < ActiveJob::TestCase
     end
   end
 
+  test "answers a chat on a model the app no longer offers with the default model" do
+    chat = users(:one).chats.create!(model: "gpt-5.4")
+    chat.messages.create!(role: :user, content: "How do I deploy Rails with Kamal?")
+    stub_openai_chat_stream(chunks: [ "Sure, here is how." ])
+
+    ChatResponseJob.perform_now(chat.id)
+
+    assert_requested :post, "https://api.openai.com/v1/chat/completions", body: /"model":"gpt-5.4-nano"/
+    assert_equal "gpt-5.4-nano", chat.reload.model_id
+  end
+
   test "renders the reply's time in the person's zone, though a job has no request" do
     users(:one).update!(time_zone: "America/Argentina/Buenos_Aires")
     stub_openai_chat_stream(chunks: [ "Sure, here is how." ])
