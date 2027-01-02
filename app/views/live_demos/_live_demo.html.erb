@@ -1,0 +1,30 @@
+<% description = "#{demo.name.dasherize}-live-demo" %>
+<% screens, transitions = live_demo_screens(demo) %>
+<figure class="grid items-start gap-6 lg:grid-cols-3" aria-labelledby="<%= description %>"
+        data-controller="live-demo" data-live-demo-steps-value="<%= demo.steps.map { it.slice(:target, :action, :value) }.to_json %>"
+        data-live-demo-transitions-value="<%= transitions.to_json %>"
+        data-action="turbo:before-cache@document->live-demo#rewind visibilitychange@document->live-demo#update">
+  <div class="mockup-window relative border border-base-300 bg-base-200 lg:col-span-2" data-live-demo-target="frame" data-action="click->live-demo#take">
+    <div class="live-demo-screen bg-base-100 px-4" inert data-nosnippet data-turbo="false" data-turbo-prefetch="false" tabindex="-1"
+         data-live-demo-target="screen" data-action="submit->live-demo#submit:capture click->live-demo#follow:capture">
+      <%= screens.first %>
+    </div>
+    <span class="live-demo-pointer" aria-hidden="true" data-live-demo-target="pointer"></span>
+    <% screens.drop(1).each.with_index(1) do |screen, state| %>
+      <template data-live-demo-target="result" data-state="<%= state %>"><%= screen %></template>
+    <% end %>
+    <template data-live-demo-target="dialog"><%= render "shared/confirm_dialog" %></template>
+  </div>
+  <figcaption class="flex flex-col gap-4">
+    <p id="<%= description %>" class="text-lg font-semibold text-pretty"><%= demo.description %></p>
+    <ol class="steps steps-vertical">
+      <% demo.steps.each do |step| %>
+        <li class="step text-start" data-live-demo-target="caption"><%= demo.caption(step) %></li>
+      <% end %>
+    </ol>
+    <div>
+      <button type="button" class="btn btn-primary btn-soft invisible" data-live-demo-target="try" data-action="live-demo#try"><%= t(".try") %></button>
+      <button type="button" class="btn btn-primary btn-soft" hidden data-live-demo-target="restart" data-action="live-demo#restart"><%= t(".restart") %></button>
+    </div>
+  </figcaption>
+</figure>

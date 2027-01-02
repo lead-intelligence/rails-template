@@ -4,7 +4,7 @@ Rails starter template. This repo is both a working app and the template new app
 
 ## Stack
 - Rails 8.1 on SQLite for everything, Solid Queue inside Puma, Importmap and no Node.
-- Tailwind v4 and DaisyUI 5 vendored, Hotwire, Herb templates, and RubyLLM on OpenAI only, because the embeddings need it.
+- Tailwind v4 and DaisyUI 5 vendored, Hotwire, Herb templates, and RubyLLM on OpenAI only, for the embeddings.
 - noticed and ahoy are capability only. Spanish default, English fallback.
 
 ## Commands
@@ -37,9 +37,9 @@ The reason behind each rule is in `conventions.md`.
 - Commits: a short imperative subject, no co-author trailers.
 
 ## Documentation
-- `README.md` is for operators. Open a `docs/architecture/` page when its line below matches your change.
+- `README.md` is for operators. Open the `docs/architecture/` page whose line below matches your change.
 - Update the page in the same commit as the behaviour; `conventions.md` says how to write one.
-- `test/docs/documentation_test.rb` checks the index, the cited paths and the word limits.
+- `test/docs/documentation_test.rb` checks the index, cited paths and word limits.
 
 ## Subsystem map
 - Before writing a doc page, or to learn why a rule above exists. → `conventions.md`
@@ -76,6 +76,7 @@ The reason behind each rule is in `conventions.md`.
 - Before changing how JavaScript errors are reported. → `browser-errors.md`
 - Before setting a page's title, description or share photo. → `sitemap-robots.md`
 - Each time the home changes: run `bin/share-image`; `bin/ci` checks the app's identity and home weight. → `sitemap-robots.md`
+- Before a live demo or its screen changes. → `live-demos.md`
 - Before a first deploy or a change to Kamal. → `deploy.md`
 - Before a first deploy: the backup accessory needs its secrets to boot. → `backups.md`
 - Before adding a script, a font source or an engine page. → `security-headers.md`

@@ -262,6 +262,20 @@ es:
       search_label: Buscar en la documentación
       search_placeholder: Busca una página o una sección
       title: Documentación
+  live_demos:
+    live_demo:
+      restart: Volver a empezar
+      try: Probalo
+    sessions:
+      description: Cerrar la sesión de un teléfono perdido desde las sesiones activas.
+      steps:
+        confirm: Al confirmar, ese teléfono tiene que volver a entrar.
+        done: La lista queda con tus otros dispositivos.
+        point: El teléfono perdido sigue en la lista.
+        revoke: Cerrar sesión termina su sesión.
+    show:
+      intro: Esta página existe solo en desarrollo y en test. Muestra una demo sola.
+      title: Demo en vivo
   locale_name: Español
   messages:
     assistant:
