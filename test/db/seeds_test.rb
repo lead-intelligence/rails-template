@@ -30,6 +30,22 @@ class SeedsTest < ActiveSupport::TestCase
     assert_equal [ document ], Document.semantic_search("deploy")
   end
 
+  test "seeding keeps the model of a chat that the bundled registry dropped, and stops offering it" do
+    RubyLLM::ActiveRecord::Model.create!(model_id: "gpt-5-mini", provider: "openai", name: "GPT-5 mini")
+    RubyLLM.models.load_from_store
+    chat = users(:one).chats.create!(model: "gpt-5-mini")
+    Rails.configuration.x.selectable_chat_models += [ "gpt-5-mini" ]
+
+    Rails.application.load_seed
+    RubyLLM.models.load_from_store
+
+    assert_equal "gpt-5-mini", chat.reload.model.model_id
+    assert chat.model.unlisted_at
+    assert_not_includes Chat.selectable_models.map(&:id), "gpt-5-mini"
+  ensure
+    Rails.configuration.x.selectable_chat_models -= [ "gpt-5-mini" ]
+  end
+
   test "the seeds of every feature load twice for an owner, and create nothing the second time" do
     ENV["SEED_OWNER"] = users(:one).email_address
     Rails.application.load_seed

@@ -61,6 +61,22 @@ class ChatTest < ActiveSupport::TestCase
     assert_not_includes Chat.selectable_models.map(&:id), "o1"
   end
 
+  test "a chat on a model the app no longer offers moves to the default model" do
+    chat = users(:one).chats.create!(model: "gpt-5.4")
+
+    chat.use_an_offered_model
+
+    assert_equal "gpt-5.4-nano", chat.reload.model_id
+  end
+
+  test "a chat on a model the app offers keeps it" do
+    chat = users(:one).chats.create!(model: "gpt-5.4-mini")
+
+    chat.use_an_offered_model
+
+    assert_equal "gpt-5.4-mini", chat.reload.model_id
+  end
+
   test "destroying a conversation keeps the ticket it filed" do
     chat = users(:one).chats.create!(support: true)
     feedback = users(:one).feedbacks.create!(message: "No puedo entrar", chat: chat)

@@ -28,6 +28,10 @@ class Chat < ApplicationRecord
     RubyLLM.models.chat_models.by_provider(PROVIDER).select { |model| Rails.configuration.x.selectable_chat_models.include?(model.id) }
   end
 
+  def use_an_offered_model
+    with_model(nil) if Chat.selectable_models.none? { |offered| offered.id == model_id }
+  end
+
   def full?
     messages.count >= MAX_MESSAGES
   end

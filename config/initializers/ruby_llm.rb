@@ -7,4 +7,4 @@ RubyLLM.configure do |config|
   config.stream_idle_timeout = 30
 end
 
-Rails.application.config.x.selectable_chat_models = %w[gpt-5.4-nano gpt-5.4-mini gpt-5-mini]
+Rails.application.config.x.selectable_chat_models = %w[gpt-5.4-nano gpt-5.4-mini]

@@ -31,7 +31,7 @@ class RubyLlmConfigurationTest < ActiveSupport::TestCase
   end
 
   test "allows only cheap chat models by default, the default among them" do
-    assert_equal %w[gpt-5.4-nano gpt-5.4-mini gpt-5-mini], Rails.configuration.x.selectable_chat_models
+    assert_equal %w[gpt-5.4-nano gpt-5.4-mini], Rails.configuration.x.selectable_chat_models
     assert_includes Rails.configuration.x.selectable_chat_models, RubyLLM.config.default_model
   end
 end

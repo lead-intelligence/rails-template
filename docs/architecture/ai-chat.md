@@ -4,7 +4,7 @@ The app owns `Chat` (`acts_as_chat`) and `Message` (`acts_as_message`), scoped p
 
 ## Models
 
-The new chat form offers `Chat.selectable_models`: the registry's `chat_models.by_provider` over `Chat::PROVIDER`, narrowed to the ids in `config.x.selectable_chat_models` in `config/initializers/ruby_llm.rb`. The list holds cheap models on purpose. The quota counts messages, not their cost, so a person who could pick `o1` or `gpt-4` would spend about 100 times more per message. Each app sets its own list; an id the registry does not know is not offered.
+The new chat form offers `Chat.selectable_models`: the registry's `chat_models.by_provider` over `Chat::PROVIDER`, narrowed to the ids in `config.x.selectable_chat_models` in `config/initializers/ruby_llm.rb`. The list holds cheap models on purpose. The quota counts messages, not their cost, so a person who could pick `o1` or `gpt-4` would spend about 100 times more per message. Each app sets its own list; an id the registry does not know, or one the provider stopped listing, is not offered. Before each reply, `ChatResponseJob` calls `Chat#use_an_offered_model`: a chat on a model the app no longer offers moves to the default model, because the provider stops answering a model it retires.
 
 `ChatsController#create` accepts only an id from that list. Any other id, even one the registry knows, raises `RubyLLM::ModelNotFoundError`, which `create` rescues into the form again with `422` and a `model` error, and nothing is created.
 
