@@ -38,6 +38,7 @@ Rails.application.routes.draw do
   resources :passwords, param: :token
   resources :email_confirmations, only: [ :new, :create, :show ], param: :token
   resources :email_changes, only: [ :show ], param: :token
+  resources :live_demos, only: :show if Rails.env.local?
   resource :feedback, only: %i[new create]
   get "feedback/photos/:signed_id", to: "feedback_photos#show", as: :feedback_photo
 

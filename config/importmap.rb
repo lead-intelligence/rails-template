@@ -10,6 +10,8 @@ pin "confirm_dialog"
 pin "discard_stale_stream_updates"
 pin "error_reporting"
 pin "load_rich_text_editor"
+pin "load_live_demo"
+pin "live_demo", preload: false
 
 # ActiveStorage for file uploads
 pin "@rails/activestorage", to: "activestorage.esm.js", preload: false

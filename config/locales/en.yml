@@ -258,6 +258,20 @@ en:
       search_label: Search the documentation
       search_placeholder: Search for a page or a section
       title: Documentation
+  live_demos:
+    live_demo:
+      restart: Start again
+      try: Try it
+    sessions:
+      description: Sign out a lost phone from the active sessions.
+      steps:
+        confirm: Confirm, and that phone has to sign in again.
+        done: The list keeps your other devices.
+        point: The lost phone is still in the list.
+        revoke: Sign out ends its session.
+    show:
+      intro: This page exists only in development and test. It shows one demo alone.
+      title: Live demo
   locale_name: English
   messages:
     assistant:

@@ -14,7 +14,7 @@
     <% @sessions.each do |active_session| %>
       <li class="list-row items-center">
         <div class="list-col-grow min-w-0">
-          <div class="flex items-center gap-2">
+          <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
             <span><%= active_session.ip_address %></span>
             <% if active_session == Current.session %>
               <span class="badge badge-primary"><%= t(".this_device") %></span>
