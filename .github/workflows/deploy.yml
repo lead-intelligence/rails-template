@@ -72,7 +72,7 @@ jobs:
       # Only the deploy group, Kamal and its own gems: every gem's install code runs in this job,
       # and a process it leaves behind would still be there when the server key is loaded.
       - name: Set up Ruby
-        uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1.349.0
+        uses: ruby/setup-ruby@34b365e1e32b15356c6b9ac5c747c8bcfc9ffd5b # v1.353.0
         with:
           bundler-cache: true
 
